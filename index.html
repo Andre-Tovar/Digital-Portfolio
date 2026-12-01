@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welcome to Andre’s Portfolio · Andre Tovar</title>
+<meta name="description" content="Andre Tovar, Industrial & Systems Engineering at Lehigh University. Symbolic AI research, ASML operations redesign, and leadership.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400;1,7..72,500&family=Libre+Franklin:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<nav class="nav" aria-label="Primary">
+  <div class="wrap">
+    <a class="mark" href="index.html">Andre Tovar</a>
+    <ul>
+      <li><a class="navlink" href="#about">About</a></li>
+      <li><a class="navlink" href="#work">Work</a></li>
+      <li><a class="navlink" href="#github">Code</a></li>
+      <li><a class="navlink" href="#interests">Interests</a></li>
+      <li><a class="navlink" href="#drive">The drive</a></li>
+      <li><a class="navlink" href="https://www.linkedin.com/in/andretovar/">LinkedIn ↗</a></li>
+      <li><a class="navlink" href="cv.html">CV</a></li>
+      <li><a class="navlink gh-nav" href="https://github.com/Andre-Tovar"><svg class="ghm" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <header class="hero2 wrap">
+    <div>
+      <h1 class="t-hero"><span class="hello">Welcome to</span>Andre’s <span class="pf">Portfolio.<span class="egg" aria-hidden="true"><img src="assets/egg.jpg" alt="" width="180" height="170"></span></span></h1>
+      <p class="lede">Andre Tovar · Industrial &amp; Systems Engineering, Lehigh ’27</p>
+      <div class="cta">
+        <a class="btn primary" href="#work">Explore my work ↗</a>
+        <a class="btn ghost" href="#about">More about me ↓</a>
+        <a class="btn ghost" href="https://github.com/Andre-Tovar"><svg class="ghm" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+      </div>
+    </div>
+    <div class="boardbox">
+      <div class="chess" id="chess" aria-label="Chessboard in the starting position. Click a piece to see its part of the portfolio; white moves first."></div>
+      <div class="piecepanel" aria-live="polite">
+        <div class="pp-top"><span class="label" id="pp-status">White to move</span><button type="button" id="pp-reset">New game</button></div>
+        <p class="label accent" id="pp-k">Choose any piece</p>
+        <h2 class="t-3" id="pp-t">White is the work. Black is the life around it.</h2>
+        <p class="desc" id="pp-d"></p>
+        <a class="pp-go" id="pp-go" href="#work" hidden>Open →</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="section" id="about" aria-labelledby="about-h">
+    <div class="wrap about2">
+      <div>
+        <p class="secno">01 / About</p>
+        <h2 class="t-1" id="about-h">Analytical curiosity. Real-world impact.</h2>
+        <figure class="portrait" data-photo="headshot"><img src="assets/headshot.jpg" width="560" height="700" alt="Andre Tovar in a dark suit and tie"></figure>
+      </div>
+      <div>
+        <p>I'm an Industrial &amp; Systems Engineering student at Lehigh University interested in how complex systems behave, and how we can improve them.</p>
+        <p>My interests span data science, machine learning, symbolic reasoning, business analytics, operations research, and technical management. What connects them is a desire to bridge rigorous methods with meaningful, practical decisions.</p>
+        <p>Research pushes me to ask what makes a system intelligent. Industry experience pushes me to ask whether that system actually works for the people who use it.</p>
+      </div>
+    </div>
+    <div class="wrap" style="margin-top:var(--s5)">
+      <dl class="facts-list">
+        <div><dt class="label">University</dt><dd>Lehigh University</dd></div>
+        <div><dt class="label">Discipline</dt><dd>Industrial &amp; Systems Engineering</dd></div>
+        <div><dt class="label">Minor</dt><dd>Computer Science</dd></div>
+        <div><dt class="label">Graduation</dt><dd>May 2027 · GPA 3.91</dd></div>
+        <div><dt class="label">Research</dt><dd>Agentic &amp; symbolic AI (Muñoz-Avila) · Operations research (Ralphs) · AI ethics (Schmidt)</dd></div>
+        <div><dt class="label">Industry</dt><dd>ASML · Operational Excellence; Strategic Sourcing &amp; Procurement · Tauck</dd></div>
+        <div><dt class="label">Leadership</dt><dd>President, Rossin Junior Fellows · STEM resident assistant</dd></div>
+        <div><dt class="label">Honors</dt><dd>Tau Beta Pi · Dean's List, 5 semesters · Hispanic Scholarship Fund Scholar</dd></div>
+      </dl>
+      <div class="moments">
+        <figure class="mo wide"><img src="assets/photo-panel.jpg" width="1200" height="1000" alt="Andre on the Alumni + Student Panel for returning Lehigh engineering alumni, introduced as Lehigh senior in ISE, RJF President and ASML intern" loading="lazy"><figcaption><b>Alumni + Student Panel</b><span>Lehigh Engineering · speaking as RJF President</span></figcaption></figure>
+        <figure class="mo"><img src="assets/photo-bloomberg.jpg" width="800" height="1000" alt="Andre in a suit with a visitor badge at Bloomberg's New York studios" loading="lazy"><figcaption><b>Bloomberg</b><span>New York</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="work" aria-labelledby="work-h">
+    <div class="wrap">
+      <div class="section-head" style="grid-template-columns:1fr">
+        <div>
+          <p class="secno">02 / Selected work</p>
+          <h2 class="t-1" id="work-h">Selected work.</h2>
+          <p class="lede">Four case studies, each told as problem, approach and impact.</p>
+        </div>
+      </div>
+      <ol class="worklist">
+        <li><a class="wk" href="work/asml.html">
+          <span class="wk-n">01</span>
+          <span class="wk-body"><span class="label">Industry · ASML</span><span class="wk-t">Redesigning a vendor sales process</span><span class="wk-d">Rebuilt a legacy vendor sales process in Power Automate.</span></span>
+          <span class="wk-m"><b>75%</b><span>faster processing</span></span>
+          <svg class="wk-art" viewBox="0 0 120 72" aria-hidden="true"><circle cx="60" cy="36" r="30" fill="none" stroke="currentColor" stroke-width="1.2"/><g fill="currentColor"><rect x="38" y="22" width="8" height="8"/><rect x="48" y="22" width="8" height="8"/><rect x="38" y="32" width="8" height="8"/><rect x="48" y="32" width="8" height="8"/><rect x="38" y="42" width="8" height="8"/><rect x="48" y="42" width="8" height="8"/></g><g fill="none" stroke="currentColor" stroke-width="1"><rect x="64" y="22" width="8" height="8"/><rect x="74" y="22" width="8" height="8"/><rect x="64" y="32" width="8" height="8"/><rect x="74" y="32" width="8" height="8"/><rect x="64" y="42" width="8" height="8"/><rect x="74" y="42" width="8" height="8"/></g><line class="scan" x1="60" y1="8" x2="60" y2="64" stroke="currentColor" stroke-width="1.5"/></svg>
+          <span class="wk-go" aria-hidden="true">→</span></a></li>
+        <li><a class="wk" href="work/research.html">
+          <span class="wk-n">02</span>
+          <span class="wk-body"><span class="label">Research · Lehigh CSE</span><span class="wk-t">Agentic and symbolic AI planning</span><span class="wk-d">An AI planning agent that finds where its own plans fail.</span></span>
+          <span class="wk-m"><b>HTN</b><span>fault localization</span></span>
+          <svg class="wk-art" viewBox="0 0 120 72" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1"><path d="M60 16 L34 38 M60 16 L86 38 M34 38 L22 60 M34 38 L46 60 M86 38 L74 60 M86 38 L98 60"/><rect x="48" y="9" width="24" height="12"/><rect x="24" y="32" width="20" height="12"/><rect x="76" y="32" width="20" height="12"/></g><g fill="currentColor"><rect x="15" y="56" width="14" height="9"/><rect x="39" y="56" width="14" height="9"/><rect x="67" y="56" width="14" height="9"/></g><rect class="fault" x="91" y="56" width="14" height="9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 2"/></svg>
+          <span class="wk-go" aria-hidden="true">→</span></a></li>
+        <li><a class="wk" href="work/leadership.html">
+          <span class="wk-n">03</span>
+          <span class="wk-body"><span class="label">Leadership · Rossin College</span><span class="wk-t">President, Rossin Junior Fellows</span><span class="wk-d">Leads the fellowship; founded a 100+ student mentorship program.</span></span>
+          <span class="wk-m"><b>120</b><span>fellows led</span></span>
+          <svg class="wk-art" viewBox="0 0 120 72" aria-hidden="true"><g stroke="currentColor" stroke-width=".8" opacity=".7"><line x1="60" y1="36" x2="24" y2="16"/><line x1="60" y1="36" x2="18" y2="44"/><line x1="60" y1="36" x2="36" y2="62"/><line x1="60" y1="36" x2="60" y2="8"/><line x1="60" y1="36" x2="84" y2="62"/><line x1="60" y1="36" x2="102" y2="44"/><line x1="60" y1="36" x2="96" y2="16"/></g><g fill="none" stroke="currentColor" stroke-width="1"><circle cx="24" cy="16" r="3.5"/><circle cx="18" cy="44" r="3.5"/><circle cx="36" cy="62" r="3.5"/><circle cx="60" cy="8" r="3.5"/><circle cx="84" cy="62" r="3.5"/><circle cx="102" cy="44" r="3.5"/><circle cx="96" cy="16" r="3.5"/></g><circle class="hub" cx="60" cy="36" r="7" fill="currentColor"/></svg>
+          <span class="wk-go" aria-hidden="true">→</span></a></li>
+        <li><a class="wk" href="work/approach.html">
+          <span class="wk-n">04</span>
+          <span class="wk-body"><span class="label">Method · Systems thinking</span><span class="wk-t">From operational complexity to better decisions</span><span class="wk-d">Find the constraint, fix it measurably, make it usable.</span></span>
+          <span class="wk-m"><b>4</b><span>steps</span></span>
+          <svg class="wk-art" viewBox="0 0 120 72" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1"><rect x="16" y="14" width="64" height="8"/><rect x="16" y="28" width="22" height="8"/><rect x="16" y="42" width="80" height="8"/><rect x="16" y="56" width="52" height="8"/></g><g fill="currentColor"><rect x="16" y="14" width="22" height="8"/><rect class="neck" x="16" y="28" width="22" height="8"/><rect x="16" y="42" width="22" height="8"/><rect x="16" y="56" width="22" height="8"/></g><line x1="38" y1="8" x2="38" y2="68" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3"/></svg>
+          <span class="wk-go" aria-hidden="true">→</span></a></li>
+      </ol>
+      <div class="dstats race-wrap">
+        <div class="dshead"><p class="label accent">ASML · race the old process against the new one</p><button type="button" class="btn ghost" id="racerun">▶ Race them</button></div>
+        <div class="race">
+          <div class="lane"><span>Legacy request</span><div class="track2"><i id="r-old"></i></div><b id="r-old-t">0%</b></div>
+          <div class="lane"><span>Redesigned request</span><div class="track2"><i id="r-new"></i></div><b id="r-new-t">0%</b></div>
+        </div>
+        <p class="small" id="r-note">The same vendor sales request, before and after the Power Automate rebuild.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="routecraft" aria-labelledby="rc-h">
+    <div class="wrap">
+      <div class="section-head" style="grid-template-columns:1fr">
+        <div>
+          <p class="secno">03 / Featured build</p>
+          <h2 class="t-1" id="rc-h">RouteCraft</h2>
+          <p class="lede">A logistics game that turns his operations research into something you can play. Try it right here.</p>
+        </div>
+      </div>
+      <div class="showcase">
+        <div class="browser">
+          <div class="chrome"><span></span><span></span><span></span><div class="url">routecraft4lmsa.com</div><a href="routecraft/index.html" target="_blank" class="pop-out" aria-label="Open RouteCraft full screen">↗</a></div>
+          <div class="viewport" id="rc-view">
+            <img src="assets/routecraft-poster.jpg" alt="RouteCraft home screen" id="rc-poster">
+            <button class="playbtn" id="rc-play" type="button">▶ Play RouteCraft here</button>
+          </div>
+        </div>
+        <aside class="sc-notes">
+          <div><p class="label">What it is</p><p>A browser game where you schedule buses to bring workers back to a 24/7 plant at the lowest total cost.</p></div>
+          <div><p class="label">The OR inside</p><p>Bus types with seat and time limits, a cost of rental plus $30 an hour per worker still out, and scoring against the optimal schedule.</p></div>
+          <div><p class="label">Built from</p><p>Dynamic & Integer Programming and his research with Prof. Ted Ralphs on location, routing and scheduling.</p></div>
+          <div class="sc-links"><a class="btn primary" href="https://routecraft4lmsa.com/">Visit routecraft4lmsa.com ↗</a><a class="btn ghost" href="https://github.com/Andre-Tovar/LMSA">Source on GitHub</a></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="github" aria-labelledby="gh-h">
+    <div class="wrap">
+      <div class="gh-head">
+        <div>
+          <p class="secno">04 / Code</p>
+          <h2 class="t-1" id="gh-h">Open-source work.</h2>
+          <p class="lede">Nine public repositories: shipped builds, and the five-stage codebase behind his operations research.</p>
+        </div>
+        <a class="gh-profile" href="https://github.com/Andre-Tovar"><svg class="ghm" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span><b>github.com/Andre-Tovar</b><small>9 public repos · TypeScript, Python, JavaScript</small></span><em>↗</em></a>
+      </div>
+
+      <div class="gh-langs" aria-label="Repositories by language">
+        <span style="flex:3;background:#3178c6" title="TypeScript · 3 repos"></span><span style="flex:3;background:#3572A5" title="Python · 3 repos"></span><span style="flex:2;background:#8a8170" title="Math programming · 2 repos"></span><span style="flex:1;background:#f1e05a" title="JavaScript · 1 repo"></span>
+      </div>
+      <div class="gh-langkey"><span><i style="background:#3178c6"></i>TypeScript 3</span><span><i style="background:#3572A5"></i>Python 3</span><span><i style="background:#8a8170"></i>Math programming 2</span><span><i style="background:#f1e05a"></i>JavaScript 1</span></div>
+
+      <p class="label gh-sub">Pinned</p>
+      <div class="repo-grid">
+          <article class="repo feat" id="repo-rc" data-id="rc">
+            <a class="rc-shot" href="#routecraft" aria-label="Play RouteCraft above"><img src="assets/routecraft-poster.jpg" alt="RouteCraft game screen" loading="lazy"></a><div class="repo-body">
+              <a class="repo-path" href="https://github.com/Andre-Tovar/LMSA"><svg class="ghm" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>Andre-Tovar/<b>LMSA</b></span><em>Public</em></a>
+              <h4>RouteCraft</h4>
+              <p>An operations-research bus-scheduling game built from his routing research. Players design routes and schedules; the game scores them like a solver would. Plain JavaScript, HTML and CSS.</p>
+              <div class="repo-tags"><span>operations research</span><span>game design</span><span>routing</span></div>
+              <div class="repo-foot"><span class="lang"><i style="background:#f1e05a"></i>JavaScript</span><span>Pushed May 2026</span>
+                <span class="repo-links"><a class="rp-btn" href="https://github.com/Andre-Tovar/LMSA"><svg class="ghm" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Code</a><a class="rp-live" href="https://routecraft4lmsa.com/">Live site ↗</a></span></div>
+            </div>
+          </article>
+          <article class="repo feat research" id="repo-mesp" data-id="mesp">
+            <figure class="mesp-chart plot"><img src="assets/mespprc-plot.png" width="1200" height="727" alt="Plot from the repo: Phase 2 DP versus IP wall-clock time per replicate on a log scale by number of customers, with the crossover between 5 and 6 shaded" loading="lazy"></figure>
+            <div class="repo-body">
+              <a class="repo-path" href="https://github.com/Andre-Tovar/MESPPRC_Final_Package"><svg class="ghm" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>Andre-Tovar/<b>MESPPRC_Final_Package</b></span><em>Public</em></a>
+              <h4>MESPPRC solver</h4>
+              <p>His research benchmark: two solvers for the routing pricing problem, in Python and C. Integer programming overtakes dynamic programming at six customers and runs 15,114× faster by nine.</p>
+              <div class="repo-tags"><span>operations research</span><span>integer programming</span><span>C + Python</span></div>
+              <div class="repo-foot"><span class="lang"><i style="background:#3572A5"></i>Python</span><span>Pushed May 2026</span>
+                <span class="repo-links"><a class="rp-btn" href="https://github.com/Andre-Tovar/MESPPRC_Final_Package"><svg class="ghm" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Code</a><a class="rp-live" href="https://github.com/Andre-Tovar/MESPPRC_Final_Package/blob/main/mespprc_paper_v2.pdf">Paper ↗</a></span></div>
+            </div>
+          </article>
+          <article class="repo feat" id="repo-ttt" data-id="ttt">
+            <div class="tl-stage">
+              <div class="tl-win browser"><div class="br-bar"><i></i><i></i><i></i><span>TicLab</span></div><img src="assets/ticlab-shot.jpg" width="1280" height="800" alt="TicLab after nine rounds: 82% perfect-play readiness, 93% policy reliability, and the learned strategy priorities" loading="lazy"></div>
+              <div class="tl-float"><img src="assets/ticlab-web.jpg" width="760" height="419" alt="TicLab policy web: 155 learned states radiating from the opening position" loading="lazy"></div>
+              <span class="tl-badge"><b>155</b> states learned in 9 rounds</span>
+            </div>
+            <div class="repo-body">
+              <a class="repo-path" href="https://github.com/Andre-Tovar/TTT_RLHF"><svg class="ghm" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>Andre-Tovar/<b>TTT_RLHF</b></span><em>Public</em></a>
+              <h4>TicLab</h4>
+              <p>A tic-tac-toe bot that learns which perfect-play principles pay off against a specific opponent, with a tested learning-policy core.</p>
+              <div class="repo-tags"><span>reinforcement learning</span><span>game theory</span><span>tests</span></div>
+              <div class="repo-foot"><span class="lang"><i style="background:#3178c6"></i>TypeScript</span><span>Pushed Sep 2026</span>
+                <span class="repo-links"><a class="rp-btn" href="https://github.com/Andre-Tovar/TTT_RLHF"><svg class="ghm" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Code</a></span></div>
+            </div>
+          </article>
+          <article class="repo feat" id="repo-hm" data-id="hm">
+            <figure class="repo-fig fig-green"><svg id="hm-svg" viewBox="0 0 520 230" role="img" aria-label="Figure: an example night ledger in House Money where total cash-outs equal total buy-ins, so the night can close"></svg></figure>
+            <div class="repo-body">
+              <a class="repo-path" href="https://github.com/Andre-Tovar/Poker_Tracker"><svg class="ghm" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>Andre-Tovar/<b>Poker_Tracker</b></span><em>Public</em></a>
+              <h4>House Money</h4>
+              <p>A local-first bankroll ledger for a home poker game that refuses to close a night that doesn’t balance.</p>
+              <div class="repo-tags"><span>local-first</span><span>validation</span><span>ledger</span></div>
+              <div class="repo-foot"><span class="lang"><i style="background:#3178c6"></i>TypeScript</span><span>Pushed Sep 2026</span>
+                <span class="repo-links"><a class="rp-btn" href="https://github.com/Andre-Tovar/Poker_Tracker"><svg class="ghm" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Code</a></span></div>
+            </div>
+          </article>
+      </div>
+
+      <div class="gh-research">
+        <div class="ghr-head">
+          <p class="label gh-sub" style="margin:0">Research codebase · with Prof. Ted Ralphs</p>
+          <p class="small">Location, Routing &amp; Scheduling Problem · Nov 2025 – May 2026</p>
+        </div>
+        <ol class="commitlog">
+          <li class="cl-row" id="repo-t1" data-id="t1"><span class="cl-node">1</span>
+            <div class="cl-when">Nov 2025</div>
+            <div class="cl-main"><a class="repo-path" href="https://github.com/Andre-Tovar/DP-IP-Research"><svg class="ghm" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>Andre-Tovar/<b>DP-IP-Research</b></span></a><p>First solver code: a time-space network and resource-constrained shortest paths for the routing subproblem.</p></div>
+            <span class="lang"><i style="background:#3572A5"></i>Python</span>
+          </li>
+          <li class="cl-row" id="repo-t2" data-id="t2"><span class="cl-node">2</span>
+            <div class="cl-when">Apr 2026</div>
+            <div class="cl-main"><a class="repo-path" href="https://github.com/Andre-Tovar/LRSP-MESPPRC-IP"><svg class="ghm" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>Andre-Tovar/<b>LRSP-MESPPRC-IP</b></span></a><p>The working repo: the full column-generation solver for the Location, Routing & Scheduling Problem, a C port of the pricing engine, and experiments.</p></div>
+            <span class="lang"><i style="background:#8a8170"></i>Math programming</span>
+          </li>
+          <li class="cl-row" id="repo-t3" data-id="t3"><span class="cl-node">3</span>
+            <div class="cl-when">May 1, 2026</div>
+            <div class="cl-main"><a class="repo-path" href="https://github.com/Andre-Tovar/MESPPRC_Final_Package"><svg class="ghm" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>Andre-Tovar/<b>MESPPRC_Final_Package</b></span></a><p>A clean package for the pricing subproblem: Python and C solvers, equivalence tests, benchmarks and the paper.</p></div>
+            <span class="lang"><i style="background:#3572A5"></i>Python</span>
+          </li>
+          <li class="cl-row" id="repo-t4" data-id="t4"><span class="cl-node">4</span>
+            <div class="cl-when">May 14, 2026</div>
+            <div class="cl-main"><a class="repo-path" href="https://github.com/Andre-Tovar/LRSP-dump"><svg class="ghm" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>Andre-Tovar/<b>LRSP-dump</b></span></a><p>An archive of everything before the final package: experiment inventory, reconstruction report and next steps.</p></div>
+            <span class="lang"><i style="background:#8a8170"></i>Math programming</span>
+          </li>
+          <li class="cl-row last" id="repo-t5" data-id="t5"><span class="cl-node">5</span>
+            <div class="cl-when">May 15, 2026</div>
+            <div class="cl-main"><a class="repo-path" href="https://github.com/Andre-Tovar/LRSP_Final_Package"><svg class="ghm" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>Andre-Tovar/<b>LRSP_Final_Package</b></span></a><p>The end-to-end solver in Python and C, every experimental result, and a decision tree that picks the faster engine.</p></div>
+            <span class="lang"><i style="background:#3572A5"></i>Python</span>
+          </li>
+        </ol>
+        <div class="ln-result">
+          <div><b>70.5%</b><span>of 234 benchmark cells solved by the IP engine, vs. 16.2% for DP, within a 10-minute budget</span></div>
+          <div><b>100%</b><span>in-sample accuracy for the decision tree that picks the faster engine from three features</span></div>
+          <div><b>15,114×</b><span>IP speedup over DP at 9 customers in the pricing subproblem, both in C</span></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section" id="directions" aria-labelledby="dir-h">
+    <div class="wrap">
+      <div class="section-head" style="grid-template-columns:1fr">
+        <div>
+          <p class="secno">05 / Research directions</p>
+          <h2 class="t-1" id="dir-h">What I want to explore.</h2>
+          <p class="lede">One question ties my graduate interests together: how can intelligent, quantitative systems make real decisions more reliable and effective?</p>
+        </div>
+      </div>
+      <figure class="range-fig">
+        <svg id="range" viewBox="0 0 1100 440" role="img" aria-labelledby="rg-t"><title id="rg-t">Five research directions drawn as peaks, with trails up from the projects and roles that lead to each</title></svg>
+      </figure>
+      <div class="rg-tabs" role="tablist" aria-label="Research directions">
+        <button role="tab" data-k="ai" aria-selected="true">Artificial Intelligence</button>
+        <button role="tab" data-k="ml" aria-selected="false">Machine Learning</button>
+        <button role="tab" data-k="or" aria-selected="false">Operations Research</button>
+        <button role="tab" data-k="ba" aria-selected="false">Business Analytics</button>
+        <button role="tab" data-k="tm" aria-selected="false">Technical Management</button>
+      </div>
+      <div class="rg-detail" aria-live="polite">
+        <div><p class="label accent" id="rg-n">01 / 05</p><h3 class="t-2" id="rg-h"></h3><p class="rg-d" id="rg-d"></p></div>
+        <div><p class="label">The trails up</p><ul class="rg-src" id="rg-src"></ul><p class="rg-v" id="rg-v"></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section life" id="interests" aria-labelledby="life-h">
+    <div class="wrap">
+      <div class="beyond-head">
+        <div>
+          <p class="secno">06 / Beyond the classroom</p>
+          <h2 class="t-1" id="life-h">A strategist at heart.</h2>
+        </div>
+        <p class="lede">Board games and poker keep him thinking about strategy, incomplete information and risk. He also sings a cappella, skis, runs and lifts, and travels whenever he can.</p>
+      </div>
+      <div class="hand-wrap">
+        <div class="hand">
+          <button class="pcard" aria-pressed="false" aria-label="Incomplete information. Flip card.">
+            <span class="face front"><span class="pip">A<br>♠</span><span class="ttl">Incomplete information</span><span class="pip r">A<br>♠</span></span>
+            <span class="face back"><span><b>At the table</b>You act before you see every card.<br><br><b>In his work</b>Decisions under uncertainty: the core of operations research.</span></span>
+          </button>
+          <button class="pcard" aria-pressed="false" aria-label="Risk. Flip card.">
+            <span class="face front"><span class="pip red">K<br>♥</span><span class="ttl">Risk</span><span class="pip r red">K<br>♥</span></span>
+            <span class="face back"><span><b>At the table</b>Size the bet to the odds.<br><br><b>In his work</b>Weigh the cost of a change against what it saves.</span></span>
+          </button>
+          <button class="pcard" aria-pressed="false" aria-label="Decisions over time. Flip card.">
+            <span class="face front"><span class="pip">Q<br>♣</span><span class="ttl">Decisions over time</span><span class="pip r">Q<br>♣</span></span>
+            <span class="face back"><span><b>At the table</b>Every move changes the next one.<br><br><b>In his work</b>Planning: how reasoning systems sequence actions toward a goal.</span></span>
+          </button>
+        </div>
+        <p class="caption">Click a card to flip it.</p>
+      </div>
+
+      <div class="lifeblock" id="offfield">
+        <div class="lifehead"><p class="label accent">Box score</p><h3 class="t-2">Off-field stats</h3><p class="lede">The numbers that don't fit on a scoreboard.</p></div>
+        <div class="stats-off"><ul>
+          <li><b>120</b><span>fellows led as Rossin Junior Fellows president</span></li>
+          <li><b>100+</b><span>first-year engineers paired with mentors</span></li>
+          <li><b>40</b><span>STEM scholars in his RA community</span></li>
+          <li><b>3.91</b><span>GPA in Industrial &amp; Systems Engineering</span></li>
+          <li><b>9</b><span>public repos on GitHub</span></li>
+          <li><b>2</b><span>languages, with the Seal of Biliteracy in Spanish</span></li>
+        </ul></div>
+        <div class="offseason"><p class="label">Off-season</p><div class="chips"><span>Travel</span><span>Skiing</span><span>Running</span><span>Weightlifting</span><span>Chess</span><span>Poker</span><span>Game theory</span><span>Ethics</span><span>Stand-up comedy</span><span>A cappella</span></div></div>
+      </div>
+
+      <!-- A cappella -->
+      <div class="lifeblock" id="acappella">
+        <div class="lifehead"><p class="label accent">On stage</p><h3 class="t-2">A cappella</h3><p class="lede">Voices only. Every part has to lock in with the others.</p></div>
+        <div class="videos two">
+          <figure class="vid">
+            <video controls preload="metadata" playsinline poster="assets/video/acappella-9212.jpg" aria-label="A cappella performance 1">
+              <source src="assets/video/acappella-9212.mp4" type="video/mp4">
+            </video>
+            <figcaption class="meta"><b>Performance I</b><span>3:30</span></figcaption>
+          </figure>
+          <figure class="vid">
+            <video controls preload="metadata" playsinline poster="assets/video/acappella-9213.jpg" aria-label="A cappella performance 2">
+              <source src="assets/video/acappella-9213.mp4" type="video/mp4">
+            </video>
+            <figcaption class="meta"><b>Performance II</b><span>4:07</span></figcaption>
+          </figure>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section story" id="drive" aria-labelledby="drive-h">
+    <div class="wrap">
+      <div class="beyond-head">
+        <div>
+          <p class="secno">07 / The drive</p>
+          <h2 class="t-1" id="drive-h">The drive so far.</h2>
+        </div>
+        <p class="lede">Wilton to Lehigh, Tauck, ASML and the research lab: four years as four quarters in a 3D stadium. End zone: graduate school, 2027.</p>
+      </div>
+      <div class="storyfield" id="football">
+        <div class="fbtabs" role="tablist" aria-label="Field view">
+          <button role="tab" aria-selected="true" data-mode="drive">The drive</button>
+          <button role="tab" aria-selected="false" data-mode="timeline">The timeline</button>
+        </div>
+        <div class="viewtog" role="group" aria-label="Field view" hidden>
+          <button type="button" data-view="3d" aria-pressed="true">3D</button>
+          <button type="button" data-view="2d" aria-pressed="false">2D</button>
+        </div>
+        <div class="scorebug" aria-hidden="true">
+          <div><span class="label">Quarter</span><b id="sb-q">Q1</b></div>
+          <div><span class="label">Season</span><b id="sb-s">Freshman</b></div>
+          <div><span class="label">Ball on</span><b id="sb-b">OWN 15</b></div>
+          <div><span class="label">Down</span><b id="sb-d">—</b></div>
+          <div><span class="label">Play</span><b id="sb-p">1 / 11</b></div>
+        </div>
+
+        <div class="fieldwrap">
+          <div class="lt" id="lt" aria-live="polite"><div class="lt-ic" id="lt-ic"></div><div class="lt-tx"><b id="lt-k"></b><span class="lt-t" id="lt-t"></span><span class="lt-s" id="lt-s"></span></div></div>
+          <div class="field3d" id="field3d" hidden>
+            <p class="f3d-form" aria-hidden="true"></p>
+            <div class="f3d-cams" role="group" aria-label="Camera">
+              <button type="button" data-cam="broadcast" aria-pressed="true">Broadcast</button>
+              <button type="button" data-cam="endzone" aria-pressed="false">End zone</button>
+              <button type="button" data-cam="sky" aria-pressed="false">Sky cam</button>
+            </div>
+            <p class="f3d-hint" aria-hidden="true">Drag to orbit</p>
+          </div>
+          <svg id="field" viewBox="-30 -30 1260 593.33" role="img" aria-labelledby="field-t"><title id="field-t">Regulation NFL field used as a timeline of Andre's college years</title></svg>
+        </div>
+
+        <div class="tlbar" id="tlbar" hidden>
+          <p class="small" id="tl-note">Each bar is one journey, laid on the field at the same scale as the drive: one month of college ≈ 1.9 yards. Hover a bar for dates.</p>
+          <div class="tlsum" id="tlsum"></div>
+        </div>
+        <div class="playcard" id="playcard" aria-live="polite">
+          <div class="pc-meta"><span class="label" id="pc-when">Fall 2023</span></div>
+          <h4 class="t-3" id="pc-title">Lands at Lehigh</h4>
+          <p id="pc-body"></p>
+          <div class="pc-nav">
+            <button type="button" id="pc-prev" aria-label="Previous play">←</button>
+            <button type="button" class="fb-run" id="driverun">▶ Play the story</button>
+            <button type="button" id="pc-next" aria-label="Next play">→</button>
+          </div>
+        </div>
+        <div class="dstats story-track" id="dstats">
+          <div class="dshead"><p class="label accent">The journey · 11 milestones</p><p class="small" id="st-sum"></p></div>
+          <div class="st-rail"><div class="st-line" aria-hidden="true"><i id="st-fill"></i></div><ol class="st-list" id="st-list"></ol></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="ct-h">
+    <div class="wrap">
+      <p class="secno">08 / Get in touch</p>
+      <h2 class="t-1" id="ct-h">Let's solve something interesting.</h2>
+      <div class="cta"><a class="btn primary" href="https://www.linkedin.com/in/andretovar/">Connect on LinkedIn ↗</a><a class="btn ghost" href="cv.html">View CV</a><a class="btn ghost" href="https://github.com/Andre-Tovar"><svg class="ghm" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Follow on GitHub</a></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot"><div class="wrap"><span>© 2026 Andre Tovar · Graduate portfolio draft</span><span><a href="#work">Work ↑</a> · <a href="#about">About ↑</a> · <a href="#directions">Research interests ↑</a></span></div></footer>
+<script src="assets/site.js"></script>
+<script src="assets/trailmap.js"></script>
+<script src="assets/directions.js"></script>
+<script src="assets/vendor/three.min.js"></script>
+<script src="assets/vendor/OrbitControls.js"></script>
+<script src="assets/field3d.js"></script>
+</body>
+</html>
