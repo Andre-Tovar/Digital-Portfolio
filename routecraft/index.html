@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="RouteCraft prototype for a browser-based logistics planning game.">
+  <title>RouteCraft | Home</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="lehigh-university">
+  <div class="page-backdrop" aria-hidden="true">
+    <div class="page-backdrop__grid"></div>
+    <div class="page-backdrop__glow page-backdrop__glow--one"></div>
+    <div class="page-backdrop__glow page-backdrop__glow--two"></div>
+  </div>
+
+  <div class="app-shell">
+    <header class="site-header panel">
+      <div class="site-header__brand">
+        <div class="site-brand">
+          <h1>RouteCraft</h1>
+        </div>
+      </div>
+
+      <div class="header-current" aria-live="polite">
+        <span class="header-current__label" id="headerCurrentPage">Home</span>
+        <span class="header-current__subpage" id="headerCurrentSubpage" hidden></span>
+      </div>
+
+      <nav class="header-actions" aria-label="Primary">
+        <button
+          class="button button--ghost button--small"
+          type="button"
+          data-screen-target="landing"
+          data-nav-screen="landing"
+          data-nav-section="Home"
+        >
+          Home
+        </button>
+        <button
+          class="button button--ghost button--small"
+          type="button"
+          data-screen-target="levels"
+          data-nav-screen="levels"
+          data-nav-section="Levels"
+          data-toast="Opening level select."
+          data-hide-on-game="true"
+        >
+          Levels
+        </button>
+        <button
+          class="button button--ghost button--small"
+          type="button"
+          data-screen-target="about"
+          data-nav-screen="about"
+          data-nav-section="About"
+        >
+          About
+        </button>
+        <!--
+        <button
+          class="button button--ghost button--small"
+          type="button"
+          data-screen-target="howto"
+          data-nav-screen="howto"
+          data-nav-section="How To Play"
+        >
+          How to Play
+        </button>
+        -->
+      </nav>
+    </header>
+
+    <main class="screen-stack">
+      <!-- Landing screen -->
+      <section class="screen screen--active" id="landing" data-screen-title="Home" data-top-section="Home">
+        <div class="hero panel">
+          <div class="hero__copy">
+            <h2>Efficiency wins<br>Plan accordingly</h2>
+            <p class="hero__lede">
+              RouteCraft turns a vehicle  type, routing, and scheduling problem into a readable planning game: choose buses, build legal
+              routes, bring workers back to LMSA, and keep costs low.
+            </p>
+
+            <section class="play-demo panel" aria-label="How to play RouteCraft">
+              <div class="play-demo__copy">
+                <p class="eyebrow">Gameplay Loop</p>
+                <h3>A strong plan reuses the same bus before adding to the fleet</h3>
+              </div>
+
+              <div class="play-demo__rail" aria-hidden="true">
+                <span class="play-demo__line"></span>
+                <div class="play-demo__bus">
+                  <span class="play-demo__window"></span>
+                  <span class="play-demo__decal">
+                    <span class="play-demo__decal-top">PACKARD EXPRESS</span>
+                  </span>
+                </div>
+
+                <article class="play-step">
+                  <span class="play-step__dot"></span>
+                  <strong>Choose<br>a bus</strong>
+                </article>
+                <article class="play-step">
+                  <span class="play-step__dot"></span>
+                  <strong>Build<br>a route</strong>
+                </article>
+                <article class="play-step">
+                  <span class="play-step__dot"></span>
+                  <strong>Pick up<br>riders</strong>
+                </article>
+                <article class="play-step">
+                  <span class="play-step__dot"></span>
+                  <strong>Return to<br>LMSA</strong>
+                </article>
+                <article class="play-step">
+                  <span class="play-step__dot"></span>
+                  <strong>Head back<br>out</strong>
+                </article>
+              </div>
+
+              <!--
+              <div class="play-demo__actions">
+                <button
+                  class="button button--ghost"
+                  type="button"
+                  data-screen-target="howto"
+                >
+                  Open Full How To Play
+                </button>
+              </div>
+              -->
+            </section>
+          </div>
+
+          <aside class="hero__visual panel panel--dark">
+            <div class="hero__visual-top">
+              <h3 id="featuredLevelTitle">Level 1 - Foundry Morning</h3>
+              <p class="hero__visual-copy" id="featuredLevelDescription">
+                You've been hired by LMSA (Logistical Models for Schedule Architects), a manufacturing company whose
+                plant runs 24/7. Workers are scattered across the district's road network each morning, and your job
+                is to build the bus schedule that brings them back to the LMSA manufacturing plant. Every minute a
+                worker spends away from the plant adds opportunity cost, so the best schedule balances bus rental cost
+                against routes that return employees quickly.
+              </p>
+            </div>
+
+            <div class="hero__visual-lower">
+              <div class="hero-metrics">
+                <article class="metric-block">
+                  <span>Difficulty</span>
+                  <strong id="featuredDifficulty">Easy</strong>
+                </article>
+                <article class="metric-block">
+                  <span>Budget</span>
+                  <strong id="featuredBudget">$100</strong>
+                </article>
+              </div>
+
+              <section class="hero-mission" aria-labelledby="featuredMissionTitle">
+                <h4 id="featuredMissionTitle">Mission Critical Steps</h4>
+                <p id="featuredMissionCriticalSteps">
+                  Buy the right buses, route them through connected roads, pick up employees at bus stops, and beat the
+                  budget. Be precise! The fate of their mornings are in your hands.
+                </p>
+              </section>
+
+              <div class="hero__visual-actions">
+                <button
+                  class="button button--primary"
+                  id="launchLevelOneButton"
+                  type="button"
+                  data-launch-level="Level 1 - Foundry Morning"
+                >
+                  Launch Level 1
+                </button>
+                <button
+                  class="button button--ghost"
+                  type="button"
+                  data-screen-target="levels"
+                  data-toast="Opening level select."
+                >
+                  Browse All Levels
+                </button>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <section class="home-inspiration panel" aria-labelledby="homeInspirationEyebrow">
+          <div class="home-inspiration__copy">
+            <p class="home-inspiration__bar" id="homeInspirationEyebrow">
+              <strong>Optimization Inspiration:</strong> These classic routing and scheduling lenses can help turn a
+              messy pickup plan into a cleaner, more deliberate schedule.
+            </p>
+          </div>
+
+          <div
+            class="inspiration-visuals home-inspiration__visuals"
+            id="homeInspirationVisuals"
+            aria-label="Operations research inspirations: CSP, TSP, MESPPRC, and VRP"
+          ></div>
+        </section>
+      </section>
+
+      <!-- How to play page disabled; the Level 1 tutorial now teaches the core flow.
+      <section class="screen" id="howto" data-screen-title="How To Play" data-top-section="How To Play">
+        <div class="guide-layout">
+          <section class="panel guide-main">
+            <div class="guide-main__header">
+              <h2>Mission Critical Steps</h2>
+            </div>
+
+            <article class="guide-step">
+              <span class="guide-step__number">1</span>
+              <div>
+                <h3>Choose a level</h3>
+                <p>
+                  Every level has a fixed road network, employee demand placed along roads, and a benchmark budget.
+                  Start with a smaller scenario, then move to tougher maps as you get comfortable.
+                </p>
+              </div>
+            </article>
+
+            <article class="guide-step">
+              <span class="guide-step__number">2</span>
+              <div>
+                <h3>Buy buses</h3>
+                <p>
+                  Use the shop to build your fleet. Smaller buses are cheaper. Larger buses carry more people.
+                  Your score depends on how well you balance purchase cost, route efficiency, and bus reuse.
+                </p>
+              </div>
+            </article>
+
+            <article class="guide-step">
+              <span class="guide-step__number">3</span>
+              <div>
+                <h3>Select a bus and build a route one node at a time</h3>
+                <p>
+                  Pick a bus from the lot, then click connected intersections to create a route. Routes must start
+                  at an orange depot and end at any orange depot. You cannot instantly reverse over the same road.
+                </p>
+              </div>
+            </article>
+
+            <article class="guide-step">
+              <span class="guide-step__number">4</span>
+              <div>
+                <h3>Pick up employees at blue demand nodes</h3>
+                <p>
+                  Demand nodes live on the edges of roads, not at the brown intersections. Click on the blue nodes
+                  along your route to pick up the employees waiting there.
+                </p>
+              </div>
+            </article>
+
+            <article class="guide-step">
+              <span class="guide-step__number">5</span>
+              <div>
+                <h3>Return to a depot and send the bus again if needed</h3>
+                <p>
+                  Reaching any orange depot unloads passengers and completes the route. The same bus can then be used on
+                  another route as long as it still fits inside the level's per-bus duty allotment.
+                </p>
+              </div>
+            </article>
+
+            <article class="guide-step">
+              <span class="guide-step__number">6</span>
+              <div>
+                <h3>Repeat until all demand is delivered</h3>
+                <p>
+                  Keep planning until every employee has been picked up and returned to LMSA. Then submit the full
+                  fleet solution and compare your cost against the optimal benchmark.
+                </p>
+              </div>
+            </article>
+          </section>
+
+          <aside class="guide-side">
+            <section class="panel guide-card">
+              <h3 class="guide-card__title--centered">Core Rules</h3>
+              <ul class="guide-list">
+                <li>Routes must start and end at LMSA.</li>
+                <li>Route time cannot exceed the route limit.</li>
+                <li>Bus capacity cannot be exceeded.</li>
+                <li>No single bus can run for more than 1 hour total across its trips.</li>
+                <li>Lower total cost means a better score.</li>
+              </ul>
+            </section>
+
+            <section class="panel guide-card">
+              <h3 class="guide-card__title--centered">Small Example</h3>
+              <div class="guide-replay-demo">
+                <div class="guide-replay-demo__stage" id="guideReplayStage" aria-label="Level 1 optimal schedule replay">
+                  <svg
+                    class="guide-replay-demo__roads"
+                    id="guideReplayRoadLayer"
+                    viewBox="0 0 100 100"
+                    preserveAspectRatio="none"
+                    aria-hidden="true"
+                  ></svg>
+                  <div class="guide-replay-demo__nodes" id="guideReplayNodeLayer" aria-hidden="true"></div>
+                  <div class="guide-replay-demo__runner is-hidden" id="guideReplayRunner" aria-hidden="true">
+                    <span class="guide-replay-demo__runner-body" id="guideReplayRunnerBody">
+                      <span class="map-bus map-bus--lift">
+                        <span class="map-bus__window"></span>
+                        <span class="map-bus__mark"></span>
+                      </span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel guide-card">
+              <h3 class="guide-card__title--centered">Goal</h3>
+              <p>
+                Good solutions do not just finish the level. They finish it with clean route structure, useful bus
+                capacity, and minimal wasted travel. The goal is to minimize your total cost while still clearing the
+                map.
+              </p>
+            </section>
+          </aside>
+        </div>
+      </section>
+      -->
+
+      <!-- Main menu -->
+      <section class="screen" id="menu" data-screen-title="Route Hub" data-top-section="Home">
+        <div class="screen-header">
+          <div>
+            <p class="eyebrow">Operations Board</p>
+            <h2>Route Hub</h2>
+            <p>Use the prototype the way the full game is meant to feel: review scenarios, inspect the rules, and jump straight into a planning run.</p>
+          </div>
+
+          <button class="button button--ghost" type="button" data-screen-target="landing">Back to Title</button>
+        </div>
+
+        <div class="menu-grid">
+          <button
+            class="menu-card panel"
+            type="button"
+            data-screen-target="levels"
+            data-toast="Opening level select."
+          >
+            <span class="menu-card__icon">01</span>
+            <h3>Quick Start</h3>
+            <p>Open the scenario library and launch directly into a road-demand planning problem.</p>
+          </button>
+
+          <button
+            class="menu-card panel"
+            type="button"
+            data-screen-target="levels"
+            data-toast="Opening level select."
+          >
+            <span class="menu-card__icon">02</span>
+            <h3>Scenario Library</h3>
+            <p>Compare network size, budget pressure, duty limits, and demand patterns before you choose.</p>
+          </button>
+
+          <button class="menu-card panel" type="button" data-screen-target="settings">
+            <span class="menu-card__icon">03</span>
+            <h3>Settings</h3>
+            <p>Adjust presentation and route preview behavior for longer planning sessions.</p>
+          </button>
+
+          <button
+            class="menu-card panel"
+            type="button"
+            data-screen-target="about"
+            data-focus-panel="creditsCard"
+          >
+            <span class="menu-card__icon">04</span>
+            <h3>Design Notes</h3>
+            <p>Read what RouteCraft is trying to teach: constrained routing, fleet tradeoffs, and cost discipline.</p>
+          </button>
+        </div>
+      </section>
+
+      <!-- Level selection -->
+      <section class="screen" id="levels" data-screen-title="Levels" data-top-section="Levels">
+        <div class="level-grid" id="levelGrid"></div>
+      </section>
+
+      <!-- Game layout -->
+      <section class="screen" id="game" data-screen-title="Planning Console" data-top-section="Home">
+        <div class="game-layout">
+          <aside class="panel shop-panel">
+            <section class="panel-section">
+              <div class="section-heading">
+                <h3>Bus Rental</h3>
+              </div>
+
+              <div class="shop-list shop-list--fleet">
+                <article class="shop-card shop-card--lift console-ref" data-ref="34">
+                  <div class="shop-card__visual" data-console-ref-hidden="true">
+                    <span class="pill shop-card__pill shop-card__pill--capacity">2 seats</span>
+                    <span class="pill shop-card__pill shop-card__pill--route">Route Limit: 20 min</span>
+                    <div class="shop-vehicle shop-vehicle--lift" aria-hidden="true">
+                      <span class="shop-vehicle__window"></span>
+                      <span class="shop-vehicle__mark"></span>
+                    </div>
+                  </div>
+                  <div class="shop-card__title">
+                    <strong>Personal Lift</strong>
+                    <span class="shop-card__price">$30</span>
+                  </div>
+                  <button
+                    class="button button--primary button--wide js-placeholder-action"
+                    type="button"
+                    data-buy-bus="lift"
+                    data-console-ref-hidden="true"
+                    data-toast="Personal Lift added to the fleet."
+                  >
+                    Buy Personal Lift
+                  </button>
+                </article>
+
+                <article class="shop-card shop-card--shuttle console-ref" data-ref="35">
+                  <div class="shop-card__visual" data-console-ref-hidden="true">
+                    <span class="pill shop-card__pill shop-card__pill--capacity">6 seats</span>
+                    <span class="pill shop-card__pill shop-card__pill--route">Route Limit: 40 min</span>
+                    <div class="shop-vehicle shop-vehicle--shuttle" aria-hidden="true">
+                      <span class="shop-vehicle__window"></span>
+                      <span class="shop-vehicle__mark"></span>
+                    </div>
+                  </div>
+                  <div class="shop-card__title">
+                    <strong>Mini Shuttle</strong>
+                    <span class="shop-card__price">$60</span>
+                  </div>
+                  <button
+                    class="button button--primary button--wide js-placeholder-action"
+                    type="button"
+                    data-buy-bus="shuttle"
+                    data-console-ref-hidden="true"
+                    data-toast="Mini Shuttle added to the fleet."
+                  >
+                    Buy Mini Shuttle
+                  </button>
+                </article>
+
+                <article class="shop-card shop-card--coach console-ref" data-ref="36">
+                  <div class="shop-card__visual" data-console-ref-hidden="true">
+                    <span class="pill shop-card__pill shop-card__pill--capacity">20 seats</span>
+                    <span class="pill shop-card__pill shop-card__pill--route">Route Limit: 60 min</span>
+                    <div class="shop-vehicle shop-vehicle--coach" aria-hidden="true">
+                      <span class="shop-vehicle__window"></span>
+                      <span class="shop-vehicle__mark"></span>
+                    </div>
+                  </div>
+                  <div class="shop-card__title">
+                    <strong>Coach</strong>
+                    <span class="shop-card__price">$120</span>
+                  </div>
+                  <button
+                    class="button button--primary button--wide js-placeholder-action"
+                    type="button"
+                    data-buy-bus="coach"
+                    data-console-ref-hidden="true"
+                    data-toast="Coach added to the fleet."
+                  >
+                    Buy Coach
+                  </button>
+                </article>
+              </div>
+            </section>
+          </aside>
+
+          <section class="map-column">
+            <section class="panel map-panel">
+              <div class="map-panel__header">
+                <div>
+                  <h3 id="mapPanelTitle">Foundry District Network</h3>
+                </div>
+              </div>
+
+              <div class="map-stage map-stage--foundry" aria-label="Route map area">
+                <div class="map-zone-layer" id="foundryZoneLayer" aria-hidden="true"></div>
+                <div class="map-road-layer" id="foundryRoadLayer" aria-hidden="true"></div>
+                <div class="map-animation-layer" id="foundryAnimationLayer" aria-hidden="true"></div>
+                <button class="map-route-skip" id="foundryRouteSkipButton" type="button" aria-label="Skip route animation" hidden>
+                  <span class="map-route-skip__icon" aria-hidden="true"></span>
+                  <span class="map-route-skip__label">Skip</span>
+                </button>
+                <div class="map-legend map-legend--travel-time" aria-label="Travel time key">
+                  <span class="map-legend__item">
+                    <span class="map-legend__node map-legend__node--brown" aria-hidden="true"></span>
+                    <span class="map-legend__equals" aria-hidden="true">=</span>
+                    <span class="map-legend__label">3 min</span>
+                  </span>
+                  <span class="map-legend__item">
+                    <span class="map-legend__node map-legend__node--pickup" aria-hidden="true"></span>
+                    <span class="map-legend__equals" aria-hidden="true">=</span>
+                    <span class="map-legend__label">1 min</span>
+                  </span>
+                  <span class="map-legend__item" id="mapLegendDepotCost" hidden>
+                    <span class="map-legend__node map-legend__node--depot" aria-hidden="true"></span>
+                    <span class="map-legend__equals" aria-hidden="true">=</span>
+                    <span class="map-legend__label" id="mapLegendDepotCostLabel">1 min</span>
+                  </span>
+                </div>
+                <div class="map-roundabout map-roundabout--factory" id="foundryFactoryRoundabout" aria-hidden="true" hidden>
+                  <span class="map-roundabout__arc"></span>
+                  <button class="map-roundabout__node" id="foundryFactoryStartNode" type="button" data-route-node-label="factory" aria-label="Factory start node"></button>
+                </div>
+                <div class="lmsa-campus-asset lmsa-campus-asset--factory" data-campus-asset="factory" aria-label="LMSA factory">
+                  <img class="lmsa-campus-asset__image" src="LMSA%20Factory.png" alt="LMSA Factory" draggable="false">
+                </div>
+                <button class="map-pickup-node" id="foundryPickupNode1" type="button" data-route-node-label="pickup-1" aria-label="Blue demand node with 1 worker waiting" hidden>
+                  <div class="lmsa-stop-demand" aria-label="1 worker waiting">
+                    <span class="lmsa-stop-demand__icon">
+                      <img class="lmsa-stop-demand__icon-image" src="LMSA%20Worker%20Head.png" alt="" draggable="false">
+                    </span>
+                    <span class="lmsa-stop-demand__count">x1</span>
+                  </div>
+                </button>
+                <button class="map-pickup-node" id="foundryPickupNode3" type="button" data-route-node-label="pickup-3" aria-label="Blue demand node with 1 worker waiting" hidden>
+                  <div class="lmsa-stop-demand" aria-label="1 worker waiting">
+                    <span class="lmsa-stop-demand__icon">
+                      <img class="lmsa-stop-demand__icon-image" src="LMSA%20Worker%20Head.png" alt="" draggable="false">
+                    </span>
+                    <span class="lmsa-stop-demand__count">x1</span>
+                  </div>
+                </button>
+                <div class="map-fleet-yard" id="foundryFleetYard" aria-label="Purchased buses at LMSA" hidden></div>
+                <button class="map-delete-can" id="foundryDeleteCan" type="button" aria-label="Delete selected bus">
+                  <img class="map-delete-can__image" src="LMSA%20Garbage%20Can.png" alt="" draggable="false">
+                </button>
+                <section class="foundry-edit-sandlot" id="foundryEditSandlot" aria-label="Level builder sandlot">
+                  <p class="foundry-edit-sandlot__title">Sandlot</p>
+                  <div class="foundry-edit-sandlot__items">
+                    <button class="foundry-edit-sandlot__item" type="button" data-sandlot-spawn="brown-node" aria-label="Add a brown node">
+                      <span class="foundry-edit-sandlot__token foundry-edit-sandlot__token--brown-node" aria-hidden="true"></span>
+                      <span class="foundry-edit-sandlot__label">Brown Node</span>
+                    </button>
+                    <button class="foundry-edit-sandlot__item" type="button" data-sandlot-spawn="blue-node" aria-label="Add a blue demand node">
+                      <span class="foundry-edit-sandlot__token foundry-edit-sandlot__token--blue-node" aria-hidden="true"></span>
+                      <span class="foundry-edit-sandlot__label">Blue Node</span>
+                    </button>
+                    <button class="foundry-edit-sandlot__item" type="button" data-sandlot-spawn="depot-node" aria-label="Add an orange depot node">
+                      <span class="foundry-edit-sandlot__token foundry-edit-sandlot__token--depot-node" aria-hidden="true"></span>
+                      <span class="foundry-edit-sandlot__label">Depot Node</span>
+                    </button>
+                  </div>
+                </section>
+                <span class="map-node map-node--1" data-label="1"></span>
+                <span class="map-node map-node--2" data-label="2"></span>
+                <span class="map-node map-node--3" data-label="3"></span>
+                <span class="map-node map-node--4" data-label="4"></span>
+                <span class="map-node map-node--5" data-label="5"></span>
+                <span class="map-node map-node--6" data-label="6"></span>
+                <span class="map-node map-node--7" data-label="7"></span>
+                <span class="map-node map-node--8" data-label="8"></span>
+                <span class="map-node map-node--9" data-label="9"></span>
+                <span class="map-node map-node--10" data-label="10"></span>
+                <span class="map-node map-node--11" data-label="11"></span>
+                <span class="map-node map-node--12" data-label="12"></span>
+                <span class="map-node map-node--13" data-label="13"></span>
+                <span class="map-node map-node--14" data-label="14"></span>
+                <span class="map-node map-node--15" data-label="15"></span>
+                <span class="map-node map-node--16" data-label="16"></span>
+                <span class="map-node map-node--17" data-label="17"></span>
+                <span class="map-node map-node--18" data-label="18"></span>
+                <span class="map-node map-node--19" data-label="19"></span>
+                <span class="map-node map-node--20" data-label="20"></span>
+                <span class="map-node map-node--21" data-label="21"></span>
+                <span class="map-node map-node--22" data-label="22"></span>
+                <span class="map-node map-node--23" data-label="23"></span>
+                <span class="map-node map-node--24" data-label="24"></span>
+                <span class="map-node map-node--25" data-label="25"></span>
+                <span class="map-node map-node--26" data-label="26"></span>
+                <span class="map-node map-node--27" data-label="27"></span>
+                <span class="map-node map-node--28" data-label="28"></span>
+                <span class="map-node map-node--29" data-label="29"></span>
+                <span class="map-node map-node--30" data-label="30"></span>
+                <span class="map-node map-node--31" data-label="31"></span>
+                <span class="map-node map-node--32" data-label="32"></span>
+                <span class="map-node map-node--33" data-label="33"></span>
+                <span class="map-node map-node--34" data-label="34"></span>
+                <span class="map-node map-node--35" data-label="35"></span>
+                <span class="map-node map-node--36" data-label="36"></span>
+                <span class="map-node map-node--37" data-label="37"></span>
+                <span class="map-node map-node--38" data-label="38"></span>
+                <span class="map-node map-node--39" data-label="39"></span>
+                <span class="map-node map-node--40" data-label="40"></span>
+
+                <div class="game-victory-overlay" id="gameVictoryOverlay" hidden>
+                  <section class="panel game-victory-card" role="dialog" aria-modal="true" aria-labelledby="gameVictoryTitle">
+                    <div class="game-victory__heading">
+                      <div class="game-victory__heading-copy">
+                        <h2 class="game-victory__delayed-reveal" id="gameVictoryTitle">Result: Route Complete</h2>
+                      </div>
+                    </div>
+
+                    <div class="game-victory__stars" id="gameVictoryStars" aria-label="Star rating"></div>
+
+                    <div class="game-victory__scoreline" aria-label="Cost benchmark meter">
+                      <div class="game-victory__track">
+                        <span class="game-victory__track-fill" id="gameVictoryScaleFill"></span>
+
+                        <span class="game-victory__marker game-victory__marker--optimal" id="gameVictoryMarkerOptimal">
+                          <span class="game-victory__tick" aria-hidden="true"></span>
+                          <span class="game-victory__marker-label">Optimal</span>
+                          <strong id="gameVictoryOptimal">$77</strong>
+                        </span>
+
+                        <span class="game-victory__marker game-victory__marker--budget" id="gameVictoryMarkerBudget">
+                          <span class="game-victory__tick" aria-hidden="true"></span>
+                          <span class="game-victory__marker-label">Budget</span>
+                          <strong id="gameVictoryBudget">$100</strong>
+                        </span>
+
+                        <span class="game-victory__marker game-victory__marker--threshold" id="gameVictoryMarkerThreshold">
+                          <span class="game-victory__tick" aria-hidden="true"></span>
+                          <span class="game-victory__marker-label">1.4x</span>
+                          <strong id="gameVictoryThreshold">$120</strong>
+                        </span>
+
+                        <span class="game-victory__player" id="gameVictoryPlayerMarker">
+                          <span class="game-victory__player-value" id="gameVictoryPlayerCost">$0</span>
+                          <span class="game-victory__player-dot" aria-hidden="true"></span>
+                        </span>
+                      </div>
+                    </div>
+
+                    <div class="game-victory__metrics">
+                      <article class="game-victory__metric game-victory__metric--costs">
+                        <dl class="game-victory__cost-breakdown">
+                          <div class="game-victory__cost-row">
+                            <dt>Bus Rental Cost</dt>
+                            <dd class="game-victory__delayed-reveal" id="gameVictoryBusRentalCost">$0</dd>
+                          </div>
+                          <div class="game-victory__cost-row">
+                            <dt>Opportunity Cost</dt>
+                            <dd class="game-victory__delayed-reveal" id="gameVictoryOpportunityCost">$0</dd>
+                          </div>
+                          <div class="game-victory__cost-row game-victory__cost-row--total">
+                            <dt>Total Cost</dt>
+                            <dd class="game-victory__delayed-reveal" id="gameVictoryTotalCost">$0</dd>
+                          </div>
+                        </dl>
+                      </article>
+                      <div class="game-victory__replay-stack" aria-label="Solution playback actions">
+                        <button
+                          class="button button--ghost button--small game-victory__top-button"
+                          id="gameVictoryViewSolutionReplayButton"
+                          type="button"
+                        >
+                          <span class="game-victory__top-button-text">View Your Full<br>Schedule Replay</span>
+                        </button>
+                        <button
+                          class="button button--ghost button--small game-victory__top-button"
+                          id="gameVictoryViewOptimalReplayButton"
+                          type="button"
+                        >
+                          <span class="game-victory__top-button-text">View the Optimal<br>Schedule Replay</span>
+                        </button>
+                      </div>
+                      <article class="game-victory__metric game-victory__metric--gap" id="gameVictoryGapMetric">
+                        <dl class="game-victory__cost-breakdown">
+                          <div class="game-victory__cost-row">
+                            <dt>Your Cost</dt>
+                            <dd class="game-victory__delayed-reveal" id="gameVictoryMetricYourCost">$0</dd>
+                          </div>
+                          <div class="game-victory__cost-row">
+                            <dt>Optimal Cost</dt>
+                            <dd class="game-victory__delayed-reveal" id="gameVictoryMetricOptimalCost">$0</dd>
+                          </div>
+                          <div class="game-victory__cost-row game-victory__cost-row--total">
+                            <dt>Gap</dt>
+                            <dd class="game-victory__delayed-reveal" id="gameVictoryGap">0.0%</dd>
+                          </div>
+                        </dl>
+                      </article>
+                    </div>
+
+                    <div class="game-victory__actions">
+                      <button class="button button--primary" id="gameVictoryNextLevelButton" type="button">Next Level</button>
+                      <button class="button button--secondary" id="gameVictoryReplayButton" type="button">Replay Level</button>
+                      <button class="button button--ghost" id="gameVictoryLevelSelectButton" type="button">Level Select</button>
+                    </div>
+                  </section>
+                </div>
+                <div class="foundry-demand-prompt" id="foundryDemandPrompt" hidden>
+                  <form class="foundry-demand-prompt__card" id="foundryDemandPromptForm" role="dialog" aria-modal="true" aria-labelledby="foundryDemandPromptTitle">
+                    <h2 id="foundryDemandPromptTitle">Blue Node Demand</h2>
+                    <label class="foundry-demand-prompt__field">
+                      <span>Workers waiting</span>
+                      <input id="foundryDemandPromptInput" type="text" inputmode="numeric" pattern="[0-9]*" value="0">
+                    </label>
+                    <div class="foundry-demand-prompt__actions">
+                      <button class="button button--ghost" id="foundryDemandPromptCancel" type="button">Cancel</button>
+                      <button class="button button--primary" type="submit">Save</button>
+                    </div>
+                  </form>
+                </div>
+                <div class="map-celebration-layer" id="foundryCelebrationLayer" aria-label="Confetti emitter tuning layer">
+                  <div class="map-celebration-burst-host" id="foundryCelebrationBurstHost" aria-hidden="true"></div>
+                  <!--
+                  <button
+                    class="confetti-emitter-handle confetti-emitter-handle--brown"
+                    id="foundryConfettiEmitterHandle1"
+                    type="button"
+                    aria-label="Adjust left confetti emitter"
+                  ></button>
+                  <button
+                    class="confetti-emitter-handle confetti-emitter-handle--white"
+                    id="foundryConfettiEmitterHandle2"
+                    type="button"
+                    aria-label="Adjust right confetti emitter"
+                  ></button>
+                  -->
+                </div>
+                <div class="top-bar" aria-label="Live game information">
+                  <article class="stat-pill console-ref" data-ref="4">
+                    <span>Selected Bus</span>
+                    <strong id="statSelectedBus">None</strong>
+                    <p class="stat-pill__detail" id="statSelectedBusDetail">Choose from fleet</p>
+                  </article>
+                  <article class="stat-pill console-ref" data-ref="7">
+                    <span>Load</span>
+                    <strong id="statLoad">0 riders</strong>
+                    <p class="stat-pill__detail" id="statLoadDetail">Max Capacity:</p>
+                  </article>
+                  <article class="stat-pill console-ref" data-ref="5">
+                    <span>Route Time</span>
+                    <strong id="statRouteTime">0 min</strong>
+                    <p class="stat-pill__detail" id="statRouteTimeDetail">Limit:</p>
+                  </article>
+                  <article class="stat-pill console-ref" data-ref="6">
+                    <span>Duty Time</span>
+                    <strong id="statDutyTime">60 min</strong>
+                    <p class="stat-pill__detail" id="statDutyTimeDetail">Limit:</p>
+                  </article>
+                  <article class="stat-pill console-ref" data-ref="9">
+                    <span>Total Cost</span>
+                    <strong id="statTotalCost">$0</strong>
+                    <p class="stat-pill__detail" id="statTotalCostDetail">Budget $100</p>
+                  </article>
+                </div>
+              </div>
+            </section>
+          </section>
+
+          <aside class="panel control-panel" data-console-ref-hidden="true">
+            <div class="section-heading">
+              <h3>Route Controls</h3>
+            </div>
+
+            <section class="panel-section control-panel__section control-panel__section--routes">
+              <div class="control-list">
+                <button class="button button--secondary js-placeholder-action console-ref" data-ref="13" id="undoRouteButton" type="button" data-toast="Last route node removed.">
+                  Undo Last Node
+                </button>
+                <button class="button button--secondary console-ref" data-ref="14" id="clearLastRouteButton" type="button">
+                  Clear Last Route
+                </button>
+                <button class="button button--secondary js-placeholder-action console-ref" data-ref="15" id="clearBusScheduleButton" type="button" data-toast="Bus schedule cleared.">
+                  Clear Bus Schedule
+                </button>
+                <button class="button button--ghost console-ref" data-ref="16" id="restartLevelButton" type="button">
+                  Restart Level
+                </button>
+                <button class="button button--primary button--wide console-ref" data-ref="43" id="submitSolutionButton" type="button">Submit Solution</button>
+              </div>
+            </section>
+
+            <section class="panel-section control-panel__section opportunity-panel">
+              <div class="section-heading section-heading--centered control-panel__heading">
+                <h3>Opportunity Cost</h3>
+              </div>
+
+              <div class="opportunity-card">
+                <div class="worker-icon" aria-hidden="true">
+                  <img class="worker-icon__image" src="LMSA%20Worker.png" alt="">
+                </div>
+
+                <div class="opportunity-card__value">$30<span>/hr</span></div>
+                <p class="opportunity-card__note">per employee not yet<br>returned to LMSA</p>
+              </div>
+            </section>
+          </aside>
+        </div>
+
+      </section>
+
+      <!-- Results -->
+      <section class="screen" id="results" data-screen-title="Results" data-top-section="Home">
+        <div class="screen-header">
+          <div>
+            <p class="eyebrow">Benchmark Comparison</p>
+            <h2>Level Results</h2>
+            <p id="resultsSubtitle">Level 1 - Foundry Morning | Cost, benchmark, and star summary</p>
+          </div>
+
+          <button class="button button--ghost" type="button" data-screen-target="levels">Return to Level Select</button>
+        </div>
+
+        <div class="results-layout">
+          <div class="results-grid">
+            <article class="panel result-card">
+              <span>Player Cost</span>
+              <strong id="resultPlayerCost">$4,850</strong>
+            </article>
+            <article class="panel result-card">
+              <span>Optimal Cost</span>
+              <strong id="resultOptimalCost">$4,420</strong>
+            </article>
+            <article class="panel result-card">
+              <span>Gap %</span>
+              <strong id="resultGap">9.7%</strong>
+            </article>
+            <article class="panel result-card">
+              <span>Budget Benchmark</span>
+              <strong id="resultBudget">$100</strong>
+            </article>
+            <article class="panel result-card">
+              <span>Fleet Used</span>
+              <strong id="resultFleet">2 buses</strong>
+            </article>
+            <article class="panel result-card">
+              <span>Stars Earned</span>
+              <strong id="resultStars">&#9733;&#9733;&#9734;</strong>
+            </article>
+          </div>
+
+          <div class="results-side">
+            <aside class="panel results-summary">
+              <h3>What This Result Means</h3>
+              <p id="resultsSummaryText">
+                You cleared all demand and stayed fairly close to the benchmark, but one extra purchase kept the
+                solution from matching the cheapest known plan.
+              </p>
+              <ul class="objective-list" id="resultsHighlights">
+                <li>All riders delivered back to LMSA.</li>
+                <li>4 routes dispatched across 2 buses.</li>
+                <li>Cost mostly driven by one additional cleanup trip.</li>
+              </ul>
+            </aside>
+
+            <aside class="panel results-summary">
+              <h3>Playback Actions</h3>
+              <p>
+                This area is ready for route replay, benchmark overlays, and side-by-side comparison against the
+                optimal solution once the solver connection is added.
+              </p>
+
+              <div class="button-column">
+                <button class="button button--secondary js-placeholder-action" type="button" data-toast="Replay placeholder only.">
+                  Replay Your Solution
+                </button>
+                <button class="button button--secondary js-placeholder-action" type="button" data-toast="Optimal solution view is not connected yet.">
+                  View Optimal Solution
+                </button>
+                <button class="button button--secondary js-placeholder-action" type="button" data-toast="Route detail view is a placeholder.">
+                  Show Route Details
+                </button>
+                <button class="button button--primary" id="retryLevelButton" type="button">Retry from Start</button>
+                <button class="button button--ghost" type="button" data-screen-target="levels">Return to Level Select</button>
+              </div>
+            </aside>
+              </div>
+            </div>
+          </section>
+
+      <!-- Settings -->
+      <section class="screen" id="settings" data-screen-title="Settings" data-top-section="Home">
+        <div class="screen-header">
+          <div>
+            <p class="eyebrow">Preferences</p>
+            <h2>Settings</h2>
+            <p>These controls tune how the prototype feels during planning sessions. The Lehigh University theme is the fixed visual style for this build.</p>
+          </div>
+
+          <button class="button button--ghost" type="button" data-screen-target="menu">Back</button>
+        </div>
+
+        <div class="settings-layout">
+          <form class="panel settings-form" id="settingsForm">
+            <div class="field-group">
+              <label for="animationSpeed">Animation Speed</label>
+              <select id="animationSpeed" name="animationSpeed">
+                <option>Slow</option>
+                <option selected>Normal</option>
+                <option>Fast</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label>Visual Theme</label>
+              <div class="settings-static">Lehigh University</div>
+            </div>
+
+            <div class="toggle-list">
+              <label class="setting-toggle">
+                <span class="setting-toggle__copy">
+                  <span>Sound Effects</span>
+                  <small>Play interface feedback cues during planning actions.</small>
+                </span>
+                <input type="checkbox" name="soundEffects" checked>
+                <span class="switch"></span>
+              </label>
+
+              <label class="setting-toggle">
+                <span class="setting-toggle__copy">
+                  <span>Show Route Preview</span>
+                  <small>Display draft route visuals while building a solution.</small>
+                </span>
+                <input type="checkbox" name="routePreview" checked>
+                <span class="switch"></span>
+              </label>
+            </div>
+
+            <div class="settings-actions">
+              <button class="button button--primary" type="submit">Save Settings</button>
+              <button class="button button--ghost" id="resetSettingsButton" type="reset">Reset</button>
+            </div>
+          </form>
+
+          <aside class="panel settings-note">
+            <p class="eyebrow">Planning Comfort</p>
+            <h3>Future Integration Space</h3>
+            <p>
+              Future versions can add benchmark overlays, route-density controls, accessibility adjustments, and
+              replay speed tuning for longer optimization sessions.
+            </p>
+            <p>
+              The goal is to keep RouteCraft readable while the route-building and scoring systems grow more
+              detailed.
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <!-- About / credits -->
+      <section class="screen" id="about" data-screen-title="About" data-top-section="About">
+        <div class="about-layout">
+          <section class="panel info-card about-main" id="aboutCard">
+            <h2>About RouteCraft</h2>
+            <p class="about-main__lede">
+              RouteCraft turns classic routing and scheduling ideas into a small planning game: buy buses, build
+              legal pickup routes, and return every LMSA employee to the plant without wasting the morning.
+            </p>
+            <p>
+              The scoring is intentionally simple. A plan is not only judged by whether it works, but by whether
+              you chose an efficient fleet and avoided leaving employees waiting out on the network for too long.
+            </p>
+            <p class="about-formula">Total Cost = Bus Rental Cost + Opportunity Cost</p>
+
+            <div class="about-bands">
+              <article class="score-band">
+                <strong>Bus Rental Cost</strong>
+                <span>
+                  Every bus you activate adds its rental price once. Bigger buses carry more people, but they also
+                  make the solution more expensive.
+                </span>
+              </article>
+
+              <article class="score-band">
+                <strong>Opportunity Cost</strong>
+                <span>
+                  Every employee who has not returned to LMSA adds $30 per hour. Waiting can save bus rentals,
+                  but slow service has a cost too.
+                </span>
+              </article>
+
+              <article class="score-band">
+                <strong>The Tradeoff</strong>
+                <span>
+                  The game asks you to balance fleet size against time: reuse buses when it helps, but do not let
+                  cheap planning become late planning.
+                </span>
+              </article>
+            </div>
+          </section>
+
+          <aside class="about-side">
+            <article class="panel info-card about-card about-card--thanks about-panel-thanks" id="creditsCardSecondary">
+              <h3>Thank You</h3>
+              <p>
+                Thank you to Professor Ralphs and Lehigh University for the guidance and encouragement. I loved
+                working on all of the operations research problems that inspired this project, and am extremely
+                happy to have been able to bring this idea to life. I hope future students in or considering ISE may
+                enjoy :)
+              </p>
+            </article>
+
+            <figure class="or-mini-card or-mini-card--easter about-easter-card" id="creditsCard" aria-label="LMSA reverses into an ASML-inspired mark">
+              <div class="easter-logo">
+                <div class="easter-logo__stage" aria-hidden="true">
+                  <span class="easter-logo__letter easter-logo__letter--l">L</span>
+                  <span class="easter-logo__letter easter-logo__letter--m">M</span>
+                  <span class="easter-logo__letter easter-logo__letter--s">S</span>
+                  <span class="easter-logo__letter easter-logo__letter--a">A</span>
+                </div>
+              </div>
+              <figcaption>
+                LMSA
+                <span class="or-mini-card__caption-arrow" aria-label="reverses with">
+                  <span class="or-mini-card__caption-arrow-half" aria-hidden="true">&larr;</span><span class="or-mini-card__caption-arrow-half or-mini-card__caption-arrow-half--asml" aria-hidden="true">&rarr;</span>
+                </span>
+                <span class="or-mini-card__caption-asml">ASML</span>
+              </figcaption>
+            </figure>
+          </aside>
+
+          <article class="panel info-card about-card about-card--visual about-panel-inspiration" id="howItWorksCard">
+            <h3>Inspiration</h3>
+            <div class="inspiration-visuals inspiration-visuals--about" aria-label="Operations research inspirations for RouteCraft">
+              <figure class="or-mini-card or-mini-card--csp" aria-label="CSP solved by the Three-Stage Approach: preprocess, expand the graph, then solve">
+                  <svg class="or-mini-card__diagram or-mini-card__diagram--csp-tsa" viewBox="0 0 120 76" role="img" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
+                    <g class="csp-tsa-stage csp-tsa-stage--1">
+                      <g class="csp-tsa-flatten-wrap">
+                        <line x1="16" y1="40" x2="44" y2="22" class="csp-tsa-edge"></line>
+                        <line x1="16" y1="40" x2="36" y2="58" class="csp-tsa-edge"></line>
+                        <line x1="44" y1="22" x2="36" y2="58" class="csp-tsa-edge"></line>
+                        <line x1="44" y1="22" x2="76" y2="22" class="csp-tsa-edge csp-tsa-edge--cut"></line>
+                        <line x1="36" y1="58" x2="68" y2="58" class="csp-tsa-edge"></line>
+                        <line x1="44" y1="22" x2="68" y2="58" class="csp-tsa-edge"></line>
+                        <line x1="36" y1="58" x2="76" y2="22" class="csp-tsa-edge csp-tsa-edge--cut"></line>
+                        <line x1="76" y1="22" x2="98" y2="40" class="csp-tsa-edge csp-tsa-edge--cut"></line>
+                        <line x1="68" y1="58" x2="98" y2="40" class="csp-tsa-edge"></line>
+                        <circle cx="16" cy="40" r="3.6" class="csp-tsa-depot"></circle>
+                        <circle cx="44" cy="22" r="2.6" class="csp-tsa-node"></circle>
+                        <circle cx="36" cy="58" r="2.6" class="csp-tsa-node"></circle>
+                        <circle cx="76" cy="22" r="2.6" class="csp-tsa-node csp-tsa-node--cut"></circle>
+                        <circle cx="68" cy="58" r="2.6" class="csp-tsa-node"></circle>
+                        <circle cx="98" cy="40" r="3.6" class="csp-tsa-depot csp-tsa-depot--goal"></circle>
+                        <line x1="73" y1="19" x2="79" y2="25" class="csp-tsa-mark-x"></line>
+                        <line x1="79" y1="19" x2="73" y2="25" class="csp-tsa-mark-x"></line>
+
+                        <g class="csp-tsa-window" transform="translate(38, 12)">
+                          <rect class="csp-tsa-window-bg" width="12" height="1.7" rx="0.6"></rect>
+                          <rect class="csp-tsa-window-fill" x="3.5" width="5" height="1.7" rx="0.6"></rect>
+                          <line x1="3.5" y1="-0.6" x2="3.5" y2="2.3" class="csp-tsa-window-tick csp-tsa-window-tick--start"></line>
+                          <line x1="8.5" y1="-0.6" x2="8.5" y2="2.3" class="csp-tsa-window-tick csp-tsa-window-tick--end"></line>
+                        </g>
+                        <g class="csp-tsa-window" transform="translate(70, 12)">
+                          <rect class="csp-tsa-window-bg" width="12" height="1.7" rx="0.6"></rect>
+                          <line x1="2.5" y1="-0.6" x2="2.5" y2="2.3" class="csp-tsa-window-tick csp-tsa-window-tick--end"></line>
+                          <line x1="9.5" y1="-0.6" x2="9.5" y2="2.3" class="csp-tsa-window-tick csp-tsa-window-tick--start"></line>
+                        </g>
+                        <g class="csp-tsa-window" transform="translate(30, 64)">
+                          <rect class="csp-tsa-window-bg" width="12" height="1.7" rx="0.6"></rect>
+                          <rect class="csp-tsa-window-fill" x="3" width="6" height="1.7" rx="0.6"></rect>
+                          <line x1="3" y1="-0.6" x2="3" y2="2.3" class="csp-tsa-window-tick csp-tsa-window-tick--start"></line>
+                          <line x1="9" y1="-0.6" x2="9" y2="2.3" class="csp-tsa-window-tick csp-tsa-window-tick--end"></line>
+                        </g>
+                        <g class="csp-tsa-window" transform="translate(62, 64)">
+                          <rect class="csp-tsa-window-bg" width="12" height="1.7" rx="0.6"></rect>
+                          <rect class="csp-tsa-window-fill" x="3" width="6" height="1.7" rx="0.6"></rect>
+                          <line x1="3" y1="-0.6" x2="3" y2="2.3" class="csp-tsa-window-tick csp-tsa-window-tick--start"></line>
+                          <line x1="9" y1="-0.6" x2="9" y2="2.3" class="csp-tsa-window-tick csp-tsa-window-tick--end"></line>
+                        </g>
+                      </g>
+                    </g>
+
+                    <g class="csp-tsa-stage csp-tsa-stage--2">
+                      <g class="csp-tsa-reduced-underlay">
+                        <line x1="16" y1="40" x2="44" y2="22" class="csp-tsa-edge"></line>
+                        <line x1="16" y1="40" x2="36" y2="58" class="csp-tsa-edge"></line>
+                        <line x1="44" y1="22" x2="36" y2="58" class="csp-tsa-edge"></line>
+                        <line x1="44" y1="22" x2="68" y2="58" class="csp-tsa-edge"></line>
+                        <line x1="36" y1="58" x2="68" y2="58" class="csp-tsa-edge"></line>
+                        <line x1="68" y1="58" x2="98" y2="40" class="csp-tsa-edge"></line>
+                        <circle cx="16" cy="40" r="2.4" class="csp-tsa-depot"></circle>
+                        <circle cx="44" cy="22" r="1.8" class="csp-tsa-node"></circle>
+                        <circle cx="36" cy="58" r="1.8" class="csp-tsa-node"></circle>
+                        <circle cx="68" cy="58" r="1.8" class="csp-tsa-node"></circle>
+                        <circle cx="98" cy="40" r="2.4" class="csp-tsa-depot csp-tsa-depot--goal"></circle>
+                      </g>
+
+                      <g class="csp-tsa-label-stems">
+                        <line x1="16" y1="45" x2="16" y2="53"></line>
+                        <line x1="44" y1="28" x2="44" y2="49"></line>
+                        <line x1="36" y1="38" x2="36" y2="56"></line>
+                        <line x1="68" y1="20" x2="68" y2="56"></line>
+                        <line x1="98" y1="20" x2="98" y2="53"></line>
+                      </g>
+
+                      <circle cx="16" cy="45" r="2.4" class="csp-tsa-depot csp-tsa-label-source"></circle>
+
+                      <g class="csp-tsa-build csp-tsa-build--1">
+                        <line x1="16" y1="45" x2="36" y2="50" pathLength="1" class="csp-tsa-tree-edge"></line>
+                        <line x1="16" y1="45" x2="44" y2="40" pathLength="1" class="csp-tsa-tree-edge"></line>
+                        <circle cx="36" cy="50" r="1.7" class="csp-tsa-node csp-tsa-node--expanded"></circle>
+                        <circle cx="44" cy="40" r="1.7" class="csp-tsa-node csp-tsa-node--expanded"></circle>
+                      </g>
+
+                      <g class="csp-tsa-build csp-tsa-build--2">
+                        <line x1="36" y1="50" x2="44" y2="28" pathLength="1" class="csp-tsa-tree-edge csp-tsa-tree-edge--pruned-tl2"></line>
+                        <line x1="36" y1="50" x2="68" y2="50" pathLength="1" class="csp-tsa-tree-edge"></line>
+                        <line x1="44" y1="40" x2="36" y2="38" pathLength="1" class="csp-tsa-tree-edge"></line>
+                        <line x1="44" y1="40" x2="68" y2="40" pathLength="1" class="csp-tsa-tree-edge"></line>
+                        <circle cx="44" cy="28" r="1.7" class="csp-tsa-node csp-tsa-node--expanded csp-tsa-node--pruned-tl2"></circle>
+                        <circle cx="68" cy="50" r="1.7" class="csp-tsa-node csp-tsa-node--expanded"></circle>
+                        <circle cx="36" cy="38" r="1.7" class="csp-tsa-node csp-tsa-node--expanded"></circle>
+                        <circle cx="68" cy="40" r="1.7" class="csp-tsa-node csp-tsa-node--expanded"></circle>
+                      </g>
+
+                      <g class="csp-tsa-build csp-tsa-build--3">
+                        <line x1="36" y1="38" x2="68" y2="30" pathLength="1" class="csp-tsa-tree-edge csp-tsa-tree-edge--pruned-br3"></line>
+                        <line x1="68" y1="50" x2="98" y2="50" pathLength="1" class="csp-tsa-tree-edge"></line>
+                        <line x1="68" y1="40" x2="98" y2="40" pathLength="1" class="csp-tsa-tree-edge"></line>
+                        <circle cx="68" cy="30" r="1.7" class="csp-tsa-node csp-tsa-node--expanded csp-tsa-node--pruned-br3"></circle>
+                        <circle cx="98" cy="50" r="1.7" class="csp-tsa-node csp-tsa-sink-label"></circle>
+                        <circle cx="98" cy="40" r="1.7" class="csp-tsa-node csp-tsa-sink-label"></circle>
+                      </g>
+
+                      <g class="csp-tsa-dominance csp-tsa-dominance--1">
+                        <circle cx="36" cy="50" r="2.1" class="csp-tsa-status-node csp-tsa-status-node--neutral"></circle>
+                        <circle cx="44" cy="40" r="2.1" class="csp-tsa-status-node csp-tsa-status-node--neutral"></circle>
+                      </g>
+
+                      <g class="csp-tsa-dominance csp-tsa-dominance--2">
+                        <circle cx="36" cy="50" r="2.1" class="csp-tsa-status-node csp-tsa-status-node--neutral"></circle>
+                        <circle cx="36" cy="38" r="2.1" class="csp-tsa-status-node csp-tsa-status-node--neutral"></circle>
+                        <circle cx="68" cy="50" r="2.1" class="csp-tsa-status-node csp-tsa-status-node--neutral"></circle>
+                        <circle cx="68" cy="40" r="2.1" class="csp-tsa-status-node csp-tsa-status-node--neutral"></circle>
+                        <circle cx="44" cy="40" r="2.2" class="csp-tsa-status-node csp-tsa-status-node--dominator"></circle>
+                        <circle cx="44" cy="28" r="2.1" class="csp-tsa-status-node csp-tsa-status-node--dominated"></circle>
+                      </g>
+
+                      <g class="csp-tsa-dominance csp-tsa-dominance--3">
+                        <circle cx="68" cy="50" r="2.1" class="csp-tsa-status-node csp-tsa-status-node--neutral"></circle>
+                        <circle cx="98" cy="50" r="2.1" class="csp-tsa-status-node csp-tsa-status-node--neutral"></circle>
+                        <circle cx="98" cy="40" r="2.1" class="csp-tsa-status-node csp-tsa-status-node--neutral"></circle>
+                        <circle cx="68" cy="40" r="2.2" class="csp-tsa-status-node csp-tsa-status-node--dominator"></circle>
+                        <circle cx="68" cy="30" r="2.1" class="csp-tsa-status-node csp-tsa-status-node--dominated"></circle>
+                      </g>
+
+                      <circle cx="16" cy="45" r="4.4" class="csp-tsa-treat csp-tsa-treat--source"></circle>
+                      <circle cx="44" cy="40" r="3.9" class="csp-tsa-treat csp-tsa-treat--wave2"></circle>
+                      <circle cx="36" cy="50" r="3.9" class="csp-tsa-treat csp-tsa-treat--wave2"></circle>
+                      <circle cx="36" cy="38" r="3.9" class="csp-tsa-treat csp-tsa-treat--wave3"></circle>
+                      <circle cx="68" cy="50" r="3.9" class="csp-tsa-treat csp-tsa-treat--wave3"></circle>
+                      <circle cx="68" cy="40" r="3.9" class="csp-tsa-treat csp-tsa-treat--wave3"></circle>
+                    </g>
+
+                    <g class="csp-tsa-stage csp-tsa-stage--3">
+                      <g class="csp-tsa-label-solve">
+                        <g class="csp-tsa-reduced-underlay">
+                          <line x1="16" y1="40" x2="44" y2="22" class="csp-tsa-edge"></line>
+                          <line x1="16" y1="40" x2="36" y2="58" class="csp-tsa-edge"></line>
+                          <line x1="44" y1="22" x2="36" y2="58" class="csp-tsa-edge"></line>
+                          <line x1="44" y1="22" x2="68" y2="58" class="csp-tsa-edge"></line>
+                          <line x1="36" y1="58" x2="68" y2="58" class="csp-tsa-edge"></line>
+                          <line x1="68" y1="58" x2="98" y2="40" class="csp-tsa-edge"></line>
+                          <circle cx="16" cy="40" r="2.4" class="csp-tsa-depot"></circle>
+                          <circle cx="44" cy="22" r="1.8" class="csp-tsa-node"></circle>
+                          <circle cx="36" cy="58" r="1.8" class="csp-tsa-node"></circle>
+                          <circle cx="68" cy="58" r="1.8" class="csp-tsa-node"></circle>
+                          <circle cx="98" cy="40" r="2.4" class="csp-tsa-depot csp-tsa-depot--goal"></circle>
+                        </g>
+
+                        <line x1="16" y1="45" x2="36" y2="50" class="csp-tsa-edge csp-tsa-edge--ghost csp-tsa-edge--wave-1"></line>
+                        <line x1="16" y1="45" x2="44" y2="40" class="csp-tsa-edge csp-tsa-edge--ghost csp-tsa-edge--wave-1"></line>
+                        <line x1="44" y1="40" x2="36" y2="38" class="csp-tsa-edge csp-tsa-edge--ghost csp-tsa-edge--wave-2"></line>
+                        <line x1="36" y1="50" x2="68" y2="50" class="csp-tsa-edge csp-tsa-edge--ghost csp-tsa-edge--wave-2"></line>
+                        <line x1="44" y1="40" x2="68" y2="40" class="csp-tsa-edge csp-tsa-edge--ghost csp-tsa-edge--wave-2"></line>
+                        <line x1="68" y1="50" x2="98" y2="50" class="csp-tsa-edge csp-tsa-edge--ghost csp-tsa-edge--wave-3"></line>
+                        <line x1="68" y1="40" x2="98" y2="40" class="csp-tsa-edge csp-tsa-edge--ghost csp-tsa-edge--wave-3"></line>
+
+                        <path d="M 16 45 L 44 40 L 68 40 L 98 40" class="csp-tsa-shortest csp-tsa-shortest--labels"></path>
+
+                        <circle cx="16" cy="45" r="2.4" class="csp-tsa-depot csp-tsa-label-source"></circle>
+                        <circle cx="36" cy="50" r="1.4" class="csp-tsa-node csp-tsa-node--ghost"></circle>
+                        <circle cx="36" cy="38" r="1.4" class="csp-tsa-node csp-tsa-node--ghost"></circle>
+                        <circle cx="68" cy="50" r="1.4" class="csp-tsa-node csp-tsa-node--ghost"></circle>
+                        <circle cx="98" cy="50" r="1.4" class="csp-tsa-node csp-tsa-node--ghost"></circle>
+                        <circle cx="44" cy="40" r="2.0" class="csp-tsa-node csp-tsa-node--on-path"></circle>
+                        <circle cx="68" cy="40" r="2.0" class="csp-tsa-node csp-tsa-node--on-path"></circle>
+                        <circle cx="98" cy="40" r="2.1" class="csp-tsa-node csp-tsa-node--on-path"></circle>
+                      </g>
+
+                      <g class="csp-tsa-return-graph">
+                        <line x1="16" y1="40" x2="44" y2="22" class="csp-tsa-edge"></line>
+                        <line x1="16" y1="40" x2="36" y2="58" class="csp-tsa-edge"></line>
+                        <line x1="44" y1="22" x2="36" y2="58" class="csp-tsa-edge"></line>
+                        <line x1="44" y1="22" x2="76" y2="22" class="csp-tsa-edge"></line>
+                        <line x1="36" y1="58" x2="68" y2="58" class="csp-tsa-edge"></line>
+                        <line x1="44" y1="22" x2="68" y2="58" class="csp-tsa-edge"></line>
+                        <line x1="36" y1="58" x2="76" y2="22" class="csp-tsa-edge"></line>
+                        <line x1="76" y1="22" x2="98" y2="40" class="csp-tsa-edge"></line>
+                        <line x1="68" y1="58" x2="98" y2="40" class="csp-tsa-edge"></line>
+                        <path d="M 16 40 L 44 22 L 68 58 L 98 40" class="csp-tsa-return-path"></path>
+                        <circle cx="16" cy="40" r="3.6" class="csp-tsa-depot"></circle>
+                        <circle cx="44" cy="22" r="2.6" class="csp-tsa-node"></circle>
+                        <circle cx="36" cy="58" r="2.6" class="csp-tsa-node"></circle>
+                        <circle cx="76" cy="22" r="2.6" class="csp-tsa-node"></circle>
+                        <circle cx="68" cy="58" r="2.6" class="csp-tsa-node"></circle>
+                        <circle cx="98" cy="40" r="3.6" class="csp-tsa-depot csp-tsa-depot--goal"></circle>
+                      </g>
+                    </g>
+
+                    <g class="csp-tsa-phase-item csp-tsa-phase-item--original">
+                      <text class="csp-tsa-phase-line csp-tsa-phase-line--single" x="60" y="4.6" text-anchor="middle">TSA: Original Graph</text>
+                    </g>
+                    <g class="csp-tsa-phase-item csp-tsa-phase-item--windows">
+                      <text class="csp-tsa-phase-line" x="60" y="3.9" text-anchor="middle">TSA: Phase 1</text>
+                      <text class="csp-tsa-phase-line csp-tsa-phase-line--detail" x="60" y="8.7" text-anchor="middle">Creating Resource Windows</text>
+                    </g>
+                    <g class="csp-tsa-phase-item csp-tsa-phase-item--pruning">
+                      <text class="csp-tsa-phase-line" x="60" y="3.9" text-anchor="middle">TSA: Phase 1</text>
+                      <text class="csp-tsa-phase-line csp-tsa-phase-line--detail" x="60" y="8.7" text-anchor="middle">Pruning Bottlenecks</text>
+                    </g>
+                    <g class="csp-tsa-phase-item csp-tsa-phase-item--reduced">
+                      <text class="csp-tsa-phase-line" x="60" y="3.9" text-anchor="middle">TSA: Phase 1</text>
+                      <text class="csp-tsa-phase-line csp-tsa-phase-line--detail" x="60" y="8.7" text-anchor="middle">Reduced Graph</text>
+                    </g>
+                    <g class="csp-tsa-phase-item csp-tsa-phase-item--extension">
+                      <text class="csp-tsa-phase-line" x="60" y="3.9" text-anchor="middle">TSA: Phase 2</text>
+                      <text class="csp-tsa-phase-line csp-tsa-phase-line--detail" x="60" y="8.7" text-anchor="middle">Label Extension</text>
+                    </g>
+                    <g class="csp-tsa-phase-item csp-tsa-phase-item--domination">
+                      <text class="csp-tsa-phase-line" x="60" y="3.9" text-anchor="middle">TSA: Phase 2</text>
+                      <text class="csp-tsa-phase-line csp-tsa-phase-line--detail" x="60" y="8.7" text-anchor="middle">Label Domination</text>
+                    </g>
+                    <g class="csp-tsa-phase-item csp-tsa-phase-item--extended">
+                      <text class="csp-tsa-phase-line" x="60" y="3.9" text-anchor="middle">TSA: Phase 2</text>
+                      <text class="csp-tsa-phase-line csp-tsa-phase-line--detail" x="60" y="8.7" text-anchor="middle">Extended Graph</text>
+                    </g>
+                    <g class="csp-tsa-phase-item csp-tsa-phase-item--dijkstra">
+                      <text class="csp-tsa-phase-line" x="60" y="3.9" text-anchor="middle">TSA: Phase 3</text>
+                      <text class="csp-tsa-phase-line csp-tsa-phase-line--detail" x="60" y="8.7" text-anchor="middle">Solve (Dijkstra's)</text>
+                    </g>
+                    <g class="csp-tsa-phase-item csp-tsa-phase-item--solution">
+                      <text class="csp-tsa-phase-line" x="60" y="3.9" text-anchor="middle">TSA: Phase 3</text>
+                      <text class="csp-tsa-phase-line csp-tsa-phase-line--detail" x="60" y="8.7" text-anchor="middle">Solution</text>
+                    </g>
+                  </svg>
+                  <figcaption>CSP</figcaption>
+              </figure>
+
+              <figure class="or-mini-card or-mini-card--mespprc" aria-label="MESPPRC: multi-trip elementary shortest paths with per-trip resource constraints">
+                  <svg class="or-mini-card__diagram" viewBox="0 0 120 76" role="img" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
+                    <path class="or-diagram__path or-diagram__path--main or-diagram__path--mespprc-1" d="M14 40 L34 22 L58 28 L50 50 Z" pathLength="100"></path>
+                    <path class="or-diagram__path or-diagram__path--main or-diagram__path--mespprc-2" d="M14 40 L62 62 L96 54 L80 30 Z" pathLength="100"></path>
+                    <circle class="or-diagram__depot" cx="14" cy="40" r="6"></circle>
+                    <circle class="or-diagram__node" cx="34" cy="22" r="3"></circle>
+                    <circle class="or-diagram__node" cx="58" cy="28" r="3"></circle>
+                    <circle class="or-diagram__node" cx="50" cy="50" r="3"></circle>
+                    <circle class="or-diagram__node" cx="62" cy="62" r="3"></circle>
+                    <circle class="or-diagram__node" cx="96" cy="54" r="3"></circle>
+                    <circle class="or-diagram__node" cx="80" cy="30" r="3"></circle>
+                    <text class="or-diagram__resource-label" x="34" y="3">Local</text>
+                    <rect class="or-diagram__resource" x="56" y="0.6" width="32" height="4.8" rx="2.4"></rect>
+                    <rect class="or-diagram__resource-fill or-diagram__resource-fill--mespprc-local" x="56" y="0.6" width="32" height="4.8" rx="2.4"></rect>
+                    <text class="or-diagram__resource-label" x="34" y="10.3">Global</text>
+                    <rect class="or-diagram__resource" x="56" y="7.9" width="32" height="4.8" rx="2.4"></rect>
+                    <rect class="or-diagram__resource-fill or-diagram__resource-fill--soft or-diagram__resource-fill--mespprc-global" x="56" y="7.9" width="32" height="4.8" rx="2.4"></rect>
+                  </svg>
+                  <figcaption>MESPPRC</figcaption>
+              </figure>
+
+              <figure class="or-mini-card or-mini-card--vrp" aria-label="VRP: the Clarke-Wright Savings Heuristic merges single-customer tours into efficient vehicle routes">
+                  <svg class="or-mini-card__diagram or-mini-card__diagram--vrp-savings" viewBox="0 0 120 76" role="img" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
+                    <defs>
+                      <g id="or-vrp-mini-bus-shape">
+                        <rect class="or-vrp-bus__body" x="-4.5" y="-2.15" width="9" height="4.3" rx="0.9"></rect>
+                        <rect class="or-vrp-bus__window" x="0.45" y="-1.42" width="2.35" height="1.65" rx="0.3"></rect>
+                        <rect class="or-vrp-bus__mark" x="-3.35" y="-0.95" width="3" height="0.55" rx="0.22"></rect>
+                        <circle class="or-vrp-bus__wheel" cx="-2.8" cy="2.08" r="0.55"></circle>
+                        <circle class="or-vrp-bus__wheel" cx="2.8" cy="2.08" r="0.55"></circle>
+                      </g>
+                    </defs>
+                    <text class="or-card-method-label" x="60" y="5.2">Clarke-Wright Savings</text>
+                    <g class="or-vrp-layer or-vrp-layer--initial">
+                      <path class="or-vrp-edge or-vrp-spoke or-vrp-spoke--1" d="M60 38 L26 16" pathLength="100"></path>
+                      <path class="or-vrp-edge or-vrp-spoke or-vrp-spoke--2" d="M60 38 L8 32" pathLength="100"></path>
+                      <path class="or-vrp-edge or-vrp-spoke or-vrp-spoke--3" d="M60 38 L30 54" pathLength="100"></path>
+                      <path class="or-vrp-edge or-vrp-spoke or-vrp-spoke--4" d="M60 38 L40 64" pathLength="100"></path>
+                      <path class="or-vrp-edge or-vrp-spoke or-vrp-spoke--5" d="M60 38 L82 66" pathLength="100"></path>
+                      <path class="or-vrp-edge or-vrp-spoke or-vrp-spoke--6" d="M60 38 L94 56" pathLength="100"></path>
+                      <path class="or-vrp-edge or-vrp-spoke or-vrp-spoke--7" d="M60 38 L114 32" pathLength="100"></path>
+                      <path class="or-vrp-edge or-vrp-spoke or-vrp-spoke--8" d="M60 38 L96 14" pathLength="100"></path>
+                    </g>
+                    <g class="or-vrp-layer or-vrp-layer--merged">
+                      <path class="or-vrp-edge or-vrp-merged-spoke or-vrp-merged-spoke--2" d="M60 38 L8 32" pathLength="100"></path>
+                      <path class="or-vrp-edge or-vrp-merged-spoke or-vrp-merged-spoke--3" d="M60 38 L30 54" pathLength="100"></path>
+                      <path class="or-vrp-edge or-vrp-merged-spoke or-vrp-merged-spoke--5" d="M60 38 L82 66" pathLength="100"></path>
+                      <path class="or-vrp-edge or-vrp-merged-spoke or-vrp-merged-spoke--6" d="M60 38 L94 56" pathLength="100"></path>
+                      <path class="or-vrp-edge or-vrp-merged-spoke or-vrp-merged-spoke--7" d="M60 38 L114 32" pathLength="100"></path>
+                    </g>
+                    <g class="or-vrp-layer or-vrp-layer--savings">
+                      <path class="or-vrp-edge or-vrp-saving or-vrp-saving--8-7" d="M96 14 L114 32" pathLength="100"></path>
+                      <path class="or-vrp-edge or-vrp-saving or-vrp-saving--1-2" d="M26 16 L8 32" pathLength="100"></path>
+                      <path class="or-vrp-edge or-vrp-saving or-vrp-saving--2-3" d="M8 32 L30 54" pathLength="100"></path>
+                      <path class="or-vrp-edge or-vrp-saving or-vrp-saving--7-6" d="M114 32 L94 56" pathLength="100"></path>
+                      <path class="or-vrp-edge or-vrp-saving or-vrp-saving--4-5" d="M40 64 L82 66" pathLength="100"></path>
+                    </g>
+                    <g class="or-vrp-layer or-vrp-layer--nodes">
+                      <circle class="or-vrp-node or-vrp-node--1" cx="26" cy="16" r="3.2"></circle>
+                      <circle class="or-vrp-node or-vrp-node--2" cx="8" cy="32" r="3.2"></circle>
+                      <circle class="or-vrp-node or-vrp-node--3" cx="30" cy="54" r="3.2"></circle>
+                      <circle class="or-vrp-node or-vrp-node--4" cx="40" cy="64" r="3.2"></circle>
+                      <circle class="or-vrp-node or-vrp-node--5" cx="82" cy="66" r="3.2"></circle>
+                      <circle class="or-vrp-node or-vrp-node--6" cx="94" cy="56" r="3.2"></circle>
+                      <circle class="or-vrp-node or-vrp-node--7" cx="114" cy="32" r="3.2"></circle>
+                      <circle class="or-vrp-node or-vrp-node--8" cx="96" cy="14" r="3.2"></circle>
+                    </g>
+                    <rect class="or-diagram__facility or-diagram__facility--chosen" x="52" y="30" width="16" height="16" rx="3"></rect>
+                    <g class="or-vrp-layer or-vrp-layer--buses">
+                      <g class="or-vrp-bus or-vrp-bus--left">
+                        <animateTransform attributeName="transform" type="translate" dur="20s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.75;0.76;0.77;0.81;0.82;0.86;0.87;0.91;0.92;0.96;0.98;1" values="60 38;60 38;60 38;60 38;30 54;30 54;8 32;8 32;26 16;26 16;60 38;60 38;60 38"></animateTransform>
+                        <g class="or-vrp-bus__rotor">
+                          <animateTransform attributeName="transform" type="rotate" dur="20s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.75;0.76;0.77;0.81;0.82;0.86;0.87;0.91;0.92;0.96;0.98;1" values="-28;-28;-28;-28;-28;45;45;-42;-42;33;33;33;-28"></animateTransform>
+                          <g class="or-vrp-bus__face or-vrp-bus__face--right">
+                            <animate attributeName="opacity" dur="20s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.75;0.76;0.77;0.81;0.82;0.86;0.87;0.91;0.92;0.96;0.98;1" values="0;0;0;0;0;0;0;1;1;1;1;1;0"></animate>
+                            <use href="#or-vrp-mini-bus-shape"></use>
+                          </g>
+                          <g class="or-vrp-bus__face or-vrp-bus__face--left" transform="scale(-1 1)">
+                            <animate attributeName="opacity" dur="20s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.75;0.76;0.77;0.81;0.82;0.86;0.87;0.91;0.92;0.96;0.98;1" values="1;1;1;1;1;1;1;0;0;0;0;0;1"></animate>
+                            <use href="#or-vrp-mini-bus-shape"></use>
+                          </g>
+                        </g>
+                      </g>
+                      <g class="or-vrp-bus or-vrp-bus--bottom">
+                        <animateTransform attributeName="transform" type="translate" dur="20s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.75;0.76;0.77;0.83;0.84;0.9;0.91;0.96;0.98;1" values="60 38;60 38;60 38;60 38;82 66;82 66;40 64;40 64;60 38;60 38;60 38"></animateTransform>
+                        <g class="or-vrp-bus__rotor">
+                          <animateTransform attributeName="transform" type="rotate" dur="20s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.75;0.76;0.77;0.83;0.84;0.9;0.91;0.96;0.98;1" values="52;52;52;52;52;3;3;-52;-52;-52;52"></animateTransform>
+                          <g class="or-vrp-bus__face or-vrp-bus__face--right">
+                            <animate attributeName="opacity" dur="20s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.75;0.76;0.77;0.83;0.84;0.9;0.91;0.96;0.98;1" values="1;1;1;1;1;0;0;1;1;1;1"></animate>
+                            <use href="#or-vrp-mini-bus-shape"></use>
+                          </g>
+                          <g class="or-vrp-bus__face or-vrp-bus__face--left" transform="scale(-1 1)">
+                            <animate attributeName="opacity" dur="20s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.75;0.76;0.77;0.83;0.84;0.9;0.91;0.96;0.98;1" values="0;0;0;0;0;1;1;0;0;0;0"></animate>
+                            <use href="#or-vrp-mini-bus-shape"></use>
+                          </g>
+                        </g>
+                      </g>
+                      <g class="or-vrp-bus or-vrp-bus--right">
+                        <animateTransform attributeName="transform" type="translate" dur="20s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.75;0.76;0.77;0.81;0.82;0.86;0.87;0.9;0.91;0.96;0.98;1" values="60 38;60 38;60 38;60 38;96 14;96 14;114 32;114 32;94 56;94 56;60 38;60 38;60 38"></animateTransform>
+                        <g class="or-vrp-bus__rotor">
+                          <animateTransform attributeName="transform" type="rotate" dur="20s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.75;0.76;0.77;0.81;0.82;0.86;0.87;0.9;0.91;0.96;0.98;1" values="-34;-34;-34;-34;-34;45;45;-50;-50;28;28;28;-34"></animateTransform>
+                          <g class="or-vrp-bus__face or-vrp-bus__face--right">
+                            <animate attributeName="opacity" dur="20s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.75;0.76;0.77;0.81;0.82;0.86;0.87;0.9;0.91;0.96;0.98;1" values="1;1;1;1;1;1;1;0;0;0;0;0;1"></animate>
+                            <use href="#or-vrp-mini-bus-shape"></use>
+                          </g>
+                          <g class="or-vrp-bus__face or-vrp-bus__face--left" transform="scale(-1 1)">
+                            <animate attributeName="opacity" dur="20s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.75;0.76;0.77;0.81;0.82;0.86;0.87;0.9;0.91;0.96;0.98;1" values="0;0;0;0;0;0;0;1;1;1;1;1;0"></animate>
+                            <use href="#or-vrp-mini-bus-shape"></use>
+                          </g>
+                        </g>
+                      </g>
+                    </g>
+                  </svg>
+                  <figcaption>VRP</figcaption>
+              </figure>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <div class="game-tutorial" id="gameTutorial" hidden>
+      <svg class="game-tutorial__cutout-layer" id="gameTutorialCutoutLayer" aria-hidden="true" preserveAspectRatio="none">
+        <path class="game-tutorial__cutout-path game-tutorial__cutout-path--previous" id="gameTutorialPreviousCutoutPath"></path>
+        <path class="game-tutorial__cutout-path" id="gameTutorialCutoutPath"></path>
+      </svg>
+      <button class="game-tutorial__skip" id="gameTutorialSkipButton" type="button">
+        Skip Tutorial
+      </button>
+      <section
+        class="game-tutorial__card"
+        id="gameTutorialCard"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="gameTutorialTitle"
+        aria-describedby="gameTutorialBody gameTutorialCta"
+        tabindex="-1"
+      >
+        <div class="game-tutorial__meta" id="gameTutorialMeta">
+          <p class="game-tutorial__eyebrow" id="gameTutorialEyebrow">Level 1 Tutorial</p>
+        </div>
+
+        <h2 id="gameTutorialTitle">Tutorial</h2>
+        <p class="game-tutorial__body" id="gameTutorialBody"></p>
+        <footer class="game-tutorial__cta" id="gameTutorialCta"></footer>
+      </section>
+    </div>
+  </div>
+
+  <div class="global-confetti-host" id="globalConfettiHost" aria-hidden="true"></div>
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
