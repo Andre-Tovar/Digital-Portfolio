@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Systems Approach · Andre Tovar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400;1,7..72,500&family=Libre+Franklin:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="case-approach">
+<nav class="nav" aria-label="Primary">
+  <div class="wrap">
+    <a class="mark" href="../index.html">Andre Tovar</a>
+    <ul>
+      <li><a class="navlink" href="../index.html#work" aria-current="page">Work</a></li>
+      <li><a class="navlink" href="../index.html#about">About</a></li>
+      <li><a class="navlink" href="../index.html#interests">Interests</a></li>
+      <li><a class="navlink" href="https://www.linkedin.com/in/andretovar/">LinkedIn ↗</a></li>
+      <li><a class="navlink" href="../cv.html">CV</a></li>
+      <li><a class="navlink gh-nav" href="https://github.com/Andre-Tovar"><svg class="ghm" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></li>
+    </ul>
+  </div>
+</nav>
+<main>
+  <header class="case-hero wrap">
+    <p class="label hue">Systems / Applied analysis · Methodology</p>
+    <h1 class="t-1">From operational complexity to better decisions</h1>
+    <p class="lede">My approach to technical problems: understand the process, identify constraints, design measurable improvements, and make results usable to the people involved.</p>
+    <dl class="facts">
+      <div><dt class="label">Input</dt><dd>A messy, real problem</dd></div>
+      <div><dt class="label">Method</dt><dd>Systems thinking · modeling</dd></div>
+      <div><dt class="label">Output</dt><dd>A decision people can act on</dd></div>
+      <div><dt class="label">Fields</dt><dd>Business analytics · operations research</dd></div>
+    </dl>
+    <figure class="figure">
+      <div class="fig-approach">
+        <div class="steps"><button class="step" aria-pressed="false"><span class="sn">01</span><span class="st">Understand the process</span><span class="sd">Watch how the work really flows, not how it's documented.</span></button><button class="step" aria-pressed="false"><span class="sn">02</span><span class="st">Identify constraints</span><span class="sd">Find what limits the system: time, handoffs, capacity, data.</span></button><button class="step" aria-pressed="false"><span class="sn">03</span><span class="st">Design measurable improvements</span><span class="sd">Change the system in ways whose effect can be tracked.</span></button><button class="step" aria-pressed="false"><span class="sn">04</span><span class="st">Make results usable</span><span class="sd">Deliver the change in a form the people involved will adopt.</span></button></div>
+        <div class="track" aria-hidden="true"><i></i></div>
+      </div>
+      <figcaption>Hover or click a step.</figcaption>
+    </figure>
+  </header>
+  <section class="story wrap" aria-label="Approach">
+    <div class="block"><p class="label">Problem → Model → Decision</p><div><p>Industrial &amp; Systems Engineering trained me to treat an organization as a system: inputs, constraints, flows, and outcomes. A good model makes the trade-offs visible; a good decision is one the system can absorb.</p></div></div>
+    <div class="block"><p class="label">Try it</p><div>
+      <div class="lab">
+        <p class="label" style="color:#9cc3a6">Find the constraint</p>
+        <p style="margin:var(--s1) 0 0;max-width:52ch">A process can only move as fast as its slowest step. Drag the sliders to change each step's capacity and watch what limits the whole system.</p>
+        <div class="stations" id="stations"></div>
+        <div class="labout">
+          <div><span class="label" style="color:#9cc3a6">System throughput</span><b><span id="thru">0</span> / hr</b></div>
+          <p id="labmsg"></p>
+        </div>
+      </div>
+      <p class="caption">Teaching example of a bottleneck, the idea behind "identify constraints." Not data from a real process.</p>
+    </div></div>
+    <div class="block"><p class="label">In practice</p><div><p>At ASML, this meant mapping a fragmented vendor sales process before changing it, then standardizing and automating it so results could be measured. See the <a href="asml.html">ASML case study</a>.</p></div></div>
+    <div class="block"><p class="label">Where I want to take it</p><div><p>Graduate study in operations research and business analytics would give this approach stronger tools: optimization, modeling under uncertainty, and evaluation that holds up.</p></div></div>
+  </section>
+  <nav class="pager wrap" aria-label="Case studies">
+    <a href="leadership.html"><span class="label">Previous</span><span class="t-3">President, Rossin Junior Fellows</span></a>
+    <a href="asml.html"><span class="label">Next</span><span class="t-3">Redesigning a vendor sales operation</span></a>
+  </nav>
+</main>
+<footer class="foot"><div class="wrap"><span>© 2026 Andre Tovar · Graduate portfolio draft</span><a href="../index.html">← All work</a></div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

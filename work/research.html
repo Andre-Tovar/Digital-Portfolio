@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Symbolic AI Research · Andre Tovar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400;1,7..72,500&family=Libre+Franklin:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="case-library">
+<nav class="nav" aria-label="Primary">
+  <div class="wrap">
+    <a class="mark" href="../index.html">Andre Tovar</a>
+    <ul>
+      <li><a class="navlink" href="../index.html#work" aria-current="page">Work</a></li>
+      <li><a class="navlink" href="../index.html#about">About</a></li>
+      <li><a class="navlink" href="../index.html#interests">Interests</a></li>
+      <li><a class="navlink" href="https://www.linkedin.com/in/andretovar/">LinkedIn ↗</a></li>
+      <li><a class="navlink" href="../cv.html">CV</a></li>
+      <li><a class="navlink gh-nav" href="https://github.com/Andre-Tovar"><svg class="ghm" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></li>
+    </ul>
+  </div>
+</nav>
+<main>
+  <header class="case-hero wrap">
+    <p class="label hue">Research / Lehigh University · Artificial intelligence</p>
+    <h1 class="t-1">Exploring reasoning through symbolic AI</h1>
+    <p class="lede">Symbolic AI research with Professor Héctor Muñoz-Avila, Computer Science &amp; Engineering, Lehigh University.</p>
+    <dl class="facts">
+      <div><dt class="label">Area</dt><dd>Symbolic AI · AI reasoning</dd></div>
+      <div><dt class="label">Advisor</dt><dd>Prof. Héctor Muñoz-Avila</dd></div>
+      <div><dt class="label">Question</dt><dd>What makes a system's reasoning reliable and inspectable?</dd></div>
+      <div><dt class="label">Status</dt><dd>Ongoing. Findings to be shared once confirmed for publication.</dd></div>
+    </dl>
+    <figure class="figure">
+      <div class="fig-library">
+        <div class="bar">
+          <p class="note" id="tree-note">Symbolic AI encodes knowledge explicitly, reasons over it, and produces actions that can be inspected step by step.</p>
+          <div class="seg" role="group" aria-label="View">
+            <button aria-pressed="true" data-view="sym">Symbolic</button>
+            <button aria-pressed="false" data-view="neuro">Neuro-symbolic</button>
+          </div>
+        </div>
+        <svg class="tree" viewBox="0 0 720 300" role="img" aria-labelledby="tree-t">
+          <title id="tree-t">A goal broken into reasoning steps and actions</title>
+          <path class="e" d="M360 52 C360 90, 190 90, 190 128"/><path class="e" d="M360 52 C360 90, 530 90, 530 128"/>
+          <g class="kids" id="k1"><path class="e" d="M190 158 C190 196, 100 196, 100 232"/><path class="e" d="M190 158 C190 196, 280 196, 280 232"/>
+            <g class="n p" id="a1"><rect x="40" y="232" width="120" height="30" rx="3"/><text x="100" y="252" text-anchor="middle">goto(A)</text></g>
+            <g class="n p" id="a2"><rect x="220" y="232" width="120" height="30" rx="3"/><text x="280" y="252" text-anchor="middle">pickup(item)</text></g></g>
+          <g class="kids" id="k2"><path class="e" d="M530 158 C530 196, 440 196, 440 232"/><path class="e" d="M530 158 C530 196, 620 196, 620 232"/>
+            <g class="n p" id="a3"><rect x="380" y="232" width="120" height="30" rx="3"/><text x="440" y="252" text-anchor="middle">goto(B)</text></g>
+            <g class="n p" id="a4"><rect x="560" y="232" width="120" height="30" rx="3"/><text x="620" y="252" text-anchor="middle">drop(item)</text></g></g>
+          <g class="n"><rect x="270" y="22" width="180" height="30" rx="3"/><text x="360" y="42" text-anchor="middle">goal(deliver, B)</text></g>
+          <g class="n m" id="m1" data-kids="k1" tabindex="0" role="button" aria-label="Expand or collapse obtain(item)"><rect x="110" y="128" width="160" height="30" rx="3"/><text x="190" y="148" text-anchor="middle">obtain(item)</text></g>
+          <g class="n m" id="m2" data-kids="k2" tabindex="0" role="button" aria-label="Expand or collapse transport(item, B)"><rect x="450" y="128" width="160" height="30" rx="3"/><text x="530" y="148" text-anchor="middle">transport(item, B)</text></g>
+          <text class="chk" x="280" y="148" font-family="IBM Plex Mono" font-size="13" fill="#2b231c" style="opacity:0;transition:opacity .25s">✓</text>
+          <text class="chk" x="620" y="148" font-family="IBM Plex Mono" font-size="13" fill="#2b231c" style="opacity:0;transition:opacity .25s">✓</text>
+          <text class="cap" x="360" y="104" text-anchor="middle" id="tree-cap">knowledge → reasoning</text>
+          <text class="cap" x="360" y="292" text-anchor="middle">actions, each one inspectable</text>
+        </svg>
+        <div class="runbar">
+          <button class="runbtn" id="runplan">▶ Run the plan</button>
+          <div class="plog" id="plog" aria-live="polite"></div>
+          <p class="hint" style="margin-left:auto">Click a middle node to collapse its steps.</p>
+        </div>
+      </div>
+      <figcaption>Textbook illustration of symbolic task decomposition. Not Andre's research system.</figcaption>
+    </figure>
+  </header>
+  <section class="story wrap" aria-label="Research overview">
+    <div class="block"><p class="label">Context</p><div><p>Prof. Muñoz-Avila's research focuses on integrated AI, combining machine learning with symbolic planning and reasoning. His recent work bridges classical symbolic agents, which are reliable but costly to build by hand, with large language models, which are flexible but less dependable.</p></div></div>
+    <div class="block"><p class="label">Why it interests me</p><div><p>Research pushes me to ask what makes a system intelligent. Symbolic methods are attractive because their reasoning can be read, checked, and trusted, which matters most when a system's output becomes a real decision.</p></div></div>
+    <div class="block"><p class="label">Summary, methods &amp; findings</p><div><p class="notice">To be added once confirmed for public sharing.</p></div></div>
+  </section>
+  <nav class="pager wrap" aria-label="Case studies">
+    <a href="asml.html"><span class="label">Previous</span><span class="t-3">Redesigning a vendor sales operation</span></a>
+    <a href="leadership.html"><span class="label">Next</span><span class="t-3">President, Rossin Junior Fellows</span></a>
+  </nav>
+</main>
+<footer class="foot"><div class="wrap"><span>© 2026 Andre Tovar · Graduate portfolio draft</span><a href="../index.html">← All work</a></div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>
